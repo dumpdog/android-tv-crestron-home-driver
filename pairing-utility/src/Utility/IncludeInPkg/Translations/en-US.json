@@ -1,0 +1,16 @@
+{
+  "title": "Android TV Pairing",
+  "choose": "Tap here to choose device",
+  "help": "Pairing help",
+  "helpText": "Turn the TV on, press Start Pairing, then type the code shown on the TV.",
+  "start": "Start Pairing",
+  "code": "Enter Code - 6 letters and numbers",
+  "pair": "Pair",
+  "cancel": "Cancel",
+  "refresh": "Refresh Boxes",
+  "deviceStatus": "Device Status",
+  "chooseReset": "Select device to start over",
+  "noBoxes": "No devices found. Add a compatible driver, then tap Refresh Boxes.",
+  "startOver": "Start over for this device",
+  "back": "Back to pairing"
+}

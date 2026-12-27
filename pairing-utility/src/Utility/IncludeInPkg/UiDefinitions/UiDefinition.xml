@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<uidefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://prd-use-rad-assets.azurewebsites.net/ExtensionsSchemaDefinition.xsd">
+  <version ver="1.0" />
+  <tile status="{PairedState}" icon="#icRemoteButton" navigation="show:AndroidTvPairing" showinhomepage="#true" showinroompage="#true" />
+  <layouts>
+    <layout id="AndroidTvPairing" title="^title" isdefaultlayout="#true">
+      <controls>
+        <buttongroup>
+          <button id="FilterTelus" label="{FilterTelusLabel}" action="command:filterTelus" />
+          <button id="FilterAndroid" label="{FilterAndroidLabel}" action="command:filterAndroid" />
+          <button id="FilterAll" label="{FilterAllLabel}" action="command:filterAll" />
+        </buttongroup>
+        <listbutton id="ChooseBox" label="^choose" source="{DiscoveredBindings}" itemlabel="{.Label}" action="command:selectBox" actionparameters="{.Id}" navigation="back" />
+        <textdisplay id="TargetBox" title="{Target}" line1label="{CurrentIp}" line2label="{PairedState}" />
+        <textdisplay id="PairingHelp" title="^help" line1label="{Status}" line2label="^helpText" />
+        <button id="StartPairing" label="^start" action="command:startPairing" enabled="{CanStart}" />
+        <textentry id="PairingCode" label="^code" value="$PairingCode" obscureinput="#false" numericinputonly="#false" enabled="{CanType}" />
+        <button id="Pair" label="^pair" action="command:submitCode" actionparameters="$PairingCode" enabled="{CanPair}" />
+        <button id="Cancel" label="^cancel" action="command:cancelPairing" />
+        <button id="Refresh" label="^refresh" action="command:refreshBoxes" />
+        <button id="OpenDeviceStatus" label="^deviceStatus" navigation="show:DeviceStatus" />
+        <listbutton id="ResetBox" label="^chooseReset" source="{DiscoveredBindings}" itemlabel="{.Label}" navigation="showalert:ResetConfirmation" navigationparameters="{.Id},{.ResetText}" />
+      </controls>
+    </layout>
+    <layout id="DeviceStatus" title="^deviceStatus">
+      <controls>
+        <textdisplay id="NoBoxesMessage" title="^noBoxes" visible="{NoBoxes}" />
+        <textdisplay id="BoxRow0" title="{BoxName0}" line1label="{BoxIp0}" line2label="{BoxStatus0}" visible="{BoxVisible0}" />
+        <textdisplay id="BoxRow1" title="{BoxName1}" line1label="{BoxIp1}" line2label="{BoxStatus1}" visible="{BoxVisible1}" />
+        <textdisplay id="BoxRow2" title="{BoxName2}" line1label="{BoxIp2}" line2label="{BoxStatus2}" visible="{BoxVisible2}" />
+        <textdisplay id="BoxRow3" title="{BoxName3}" line1label="{BoxIp3}" line2label="{BoxStatus3}" visible="{BoxVisible3}" />
+        <textdisplay id="BoxRow4" title="{BoxName4}" line1label="{BoxIp4}" line2label="{BoxStatus4}" visible="{BoxVisible4}" />
+        <textdisplay id="BoxRow5" title="{BoxName5}" line1label="{BoxIp5}" line2label="{BoxStatus5}" visible="{BoxVisible5}" />
+        <textdisplay id="BoxRow6" title="{BoxName6}" line1label="{BoxIp6}" line2label="{BoxStatus6}" visible="{BoxVisible6}" />
+        <textdisplay id="BoxRow7" title="{BoxName7}" line1label="{BoxIp7}" line2label="{BoxStatus7}" visible="{BoxVisible7}" />
+        <button id="BackToPairing" label="^back" navigation="back" />
+      </controls>
+    </layout>
+  </layouts>
+  <alerts>
+    <confirmation id="ResetConfirmation" inputparameters="$confirmFolder,$confirmMessage" messagelabel="$confirmMessage" cancelbuttonlabel="^cancel" proceedbuttonlabel="^startOver" proceedaction="command:startOver" actionparameters="$confirmFolder" navigation="back" />
+  </alerts>
+</uidefinition>

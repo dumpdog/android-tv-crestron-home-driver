@@ -1,0 +1,2035 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>Android TV Hub</title>
+<script>
+(function () {
+  var KEY = "crestron_theme", root = document.documentElement;
+  function get() { try { return localStorage.getItem(KEY) || "dark"; } catch (e) { return "dark"; } }
+  root.setAttribute("data-theme", get());
+})();
+</script>
+<style>
+/* Android TV Hub — Floorboard Studio aesthetic (Dark & Light).
+   Matte architectural charcoal/cool-grey canvas, flat matte cards, crisp elevated controls,
+   compact rounded-rectangle radii, restrained Studio indigo + warm amber accents.
+   Self-contained: zero @import, zero web fonts, zero external assets. */
+
+:root,
+:root[data-theme="dark"] {
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px;
+  --r-card: 16px; --r-tile: 12px; --r-item: 10px; --r-btn: 10px; --r-pill: 8px; --r-full: 999px;
+  --font: Roboto, "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --mono: Consolas, "Cascadia Mono", ui-monospace, monospace;
+  --fs: 14px; --fs-small: 12.5px; --fs-head: 15px;
+  --sidebar-w: 228px; --sidebar-w-compact: 68px; --item-h: 40px;
+  --spring: cubic-bezier(.2, .9, .25, 1.15);
+
+  /* Studio Dark surfaces */
+  --canvas: #17191D;
+  --side: #17191D;
+  --surface: #23262C;
+  --elev: #2D3139;
+  --elev-press: #383D47;
+  --input: #2D3139;
+  --sunken: #1C1F24;
+  --header-bg: rgba(255, 255, 255, .04);
+  --console-bg: #1C1F24;
+  --console-ink: #D8DCE3;
+
+  /* Edges & elevation */
+  --edge: rgba(255, 255, 255, .09);
+  --elev-edge: rgba(255, 255, 255, .10);
+  --border: rgba(255, 255, 255, .14);
+  --hairline: rgba(255, 255, 255, .09);
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, .28);
+  --shadow-elev: 0 2px 10px rgba(0, 0, 0, .30);
+
+  /* Active nav pill (high-contrast Studio signature) */
+  --nav-active-bg: #F2F3F5;
+  --nav-active-ink: #111315;
+  --nav-active-edge: transparent;
+  --nav-active-shadow: 0 2px 10px rgba(0, 0, 0, .32);
+
+  /* Ink & typography */
+  --ink: #F2F3F5;
+  --muted: #A7ACB6;
+  --track-off: rgba(255, 255, 255, .20);
+
+  /* Restrained Studio Indigo + Warm Amber */
+  --accent: #6E8BFF;
+  --accent-hover: #849DFF;
+  --accent-press: #5877F5;
+  --accent-soft: rgba(110, 139, 255, .18);
+  --on-accent: #111317;
+  --warm: #F5A623;
+  --warm-ink: #F5A623;
+
+  /* Semantic states */
+  --ok: #34C77B;
+  --warn: #F5A623;
+  --danger: #FF7B6E;
+  --ok-soft: rgba(52, 199, 123, .16);
+  --warn-soft: rgba(245, 166, 35, .16);
+  --danger-soft: rgba(255, 123, 110, .18);
+  --danger-edge: rgba(242, 100, 87, .30);
+  --info-soft: rgba(255, 255, 255, .08);
+
+  --btn-hover: #353A44;
+  --btn-press: #3F4552;
+  --disabled-bg: rgba(255, 255, 255, .05);
+  --disabled-fg: #6E7480;
+  --scroll-thumb: rgba(255, 255, 255, .18);
+  --scroll-thumb-hover: rgba(255, 255, 255, .34);
+
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  /* Studio Light surfaces — cool grey canvas, matte grey cards, crisp white controls */
+  --canvas: #DCDDDD;
+  --side: #DCDDDD;
+  --surface: #EFEFEF;
+  --elev: #FFFFFF;
+  --elev-press: #E8E9EB;
+  --input: #FFFFFF;
+  --sunken: #E3E4E6;
+  --header-bg: rgba(0, 0, 0, .035);
+  --console-bg: #E3E4E6;
+  --console-ink: #151618;
+
+  /* Edges & elevation */
+  --edge: rgba(0, 0, 0, .08);
+  --elev-edge: rgba(0, 0, 0, .12);
+  --border: rgba(0, 0, 0, .15);
+  --hairline: rgba(0, 0, 0, .08);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, .04);
+  --shadow-elev: 0 2px 8px rgba(0, 0, 0, .06);
+
+  /* Active nav pill */
+  --nav-active-bg: #FFFFFF;
+  --nav-active-ink: #151618;
+  --nav-active-edge: rgba(0, 0, 0, .07);
+  --nav-active-shadow: 0 2px 8px rgba(0, 0, 0, .10);
+
+  /* Ink & typography */
+  --ink: #151618;
+  --muted: #52565E;
+  --track-off: rgba(0, 0, 0, .18);
+
+  /* Restrained Studio Indigo + Warm Amber */
+  --accent: #3B5BDB;
+  --accent-hover: #364FC7;
+  --accent-press: #2B44B0;
+  --accent-soft: rgba(59, 91, 219, .14);
+  --on-accent: #FFFFFF;
+  --warm: #F2992E;
+  --warm-ink: #9A5200;
+
+  /* Semantic states */
+  --ok: #147A4B;
+  --warn: #9A5200;
+  --danger: #C1281B;
+  --ok-soft: rgba(20, 122, 75, .12);
+  --warn-soft: rgba(154, 82, 0, .12);
+  --danger-soft: rgba(193, 40, 27, .11);
+  --danger-edge: rgba(193, 40, 27, .26);
+  --info-soft: rgba(0, 0, 0, .06);
+
+  --btn-hover: #F6F7F8;
+  --btn-press: #E8E9EB;
+  --disabled-bg: rgba(0, 0, 0, .05);
+  --disabled-fg: #6E737D;
+  --scroll-thumb: rgba(0, 0, 0, .20);
+  --scroll-thumb-hover: rgba(0, 0, 0, .34);
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: light) {
+  :root[data-theme="system"] {
+    --canvas: #DCDDDD; --side: #DCDDDD; --surface: #EFEFEF; --elev: #FFFFFF; --elev-press: #E8E9EB;
+    --input: #FFFFFF; --sunken: #E3E4E6; --header-bg: rgba(0, 0, 0, .035); --console-bg: #E3E4E6; --console-ink: #151618;
+    --edge: rgba(0, 0, 0, .08); --elev-edge: rgba(0, 0, 0, .12); --border: rgba(0, 0, 0, .15); --hairline: rgba(0, 0, 0, .08);
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, .04); --shadow-elev: 0 2px 8px rgba(0, 0, 0, .06);
+    --nav-active-bg: #FFFFFF; --nav-active-ink: #151618; --nav-active-edge: rgba(0, 0, 0, .07); --nav-active-shadow: 0 2px 8px rgba(0, 0, 0, .10);
+    --ink: #151618; --muted: #52565E; --track-off: rgba(0, 0, 0, .18);
+    --accent: #3B5BDB; --accent-hover: #364FC7; --accent-press: #2B44B0; --accent-soft: rgba(59, 91, 219, .14); --on-accent: #FFFFFF; --warm: #F2992E; --warm-ink: #9A5200;
+    --ok: #147A4B; --warn: #9A5200; --danger: #C1281B; --ok-soft: rgba(20, 122, 75, .12); --warn-soft: rgba(154, 82, 0, .12);
+    --danger-soft: rgba(193, 40, 27, .11); --danger-edge: rgba(193, 40, 27, .26); --info-soft: rgba(0, 0, 0, .06);
+    --btn-hover: #F6F7F8; --btn-press: #E8E9EB; --disabled-bg: rgba(0, 0, 0, .05); --disabled-fg: #6E737D;
+    --scroll-thumb: rgba(0, 0, 0, .20); --scroll-thumb-hover: rgba(0, 0, 0, .34);
+    color-scheme: light;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { scrollbar-color: var(--scroll-thumb) transparent; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-hover); }
+::selection { background: var(--accent-soft); color: var(--ink); }
+
+html, body { margin: 0; background: var(--canvas); color: var(--ink); overflow-x: hidden; }
+body {
+  font: 400 var(--fs)/1.45 var(--font);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  accent-color: var(--accent);
+  caret-color: var(--accent);
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: var(--accent); }
+h1, h2, h3, h4 { margin: 0; font-family: var(--font); font-weight: 600; letter-spacing: -0.02em; }
+h1 { font-size: 24px; line-height: 1.15; }
+h2 { font-size: 16px; line-height: 1.25; }
+h3, h4 { font-size: var(--fs-head); line-height: 1.3; }
+.ui-hint { color: var(--muted); }
+.ui-small { font-size: var(--fs-small); }
+.ui-mono { font-family: var(--mono); }
+.ui-num { font-variant-numeric: tabular-nums; }
+.ui-hidden { display: none !important; }
+.ui-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---- Shell ---- */
+.ui-app { display: grid; grid-template-columns: var(--sidebar-w) minmax(0, 1fr); min-height: 100vh; }
+.ui-sidebar {
+  background: var(--side);
+  border-right: 1px solid var(--hairline);
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+.ui-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px 16px;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+}
+.ui-brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-item);
+  background: var(--elev);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--elev-edge), var(--shadow-elev);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.ui-nav-sep { height: 1px; background: var(--hairline); margin: 8px 8px; }
+.ui-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--item-h);
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--r-item);
+  background: transparent;
+  color: var(--muted);
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  text-decoration: none;
+  width: 100%;
+  transition: background-color .14s ease, color .14s ease, box-shadow .14s ease;
+}
+.ui-nav-item:hover { background: var(--header-bg); color: var(--ink); }
+.ui-nav-item[aria-current="page"], .ui-nav-item.is-active {
+  background: var(--nav-active-bg);
+  color: var(--nav-active-ink);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--nav-active-edge), var(--nav-active-shadow);
+}
+.ui-icon { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ui-sidebar-foot { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--hairline); display: flex; flex-direction: column; gap: 6px; }
+
+.ui-main { min-width: 0; display: flex; flex-direction: column; align-items: center; }
+.ui-topbar {
+  width: 100%;
+  max-width: 1320px;
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: 18px var(--s6) 14px;
+  flex-wrap: wrap;
+}
+.ui-topbar .ui-title { font-weight: 600; font-size: 22px; letter-spacing: -0.02em; margin-right: auto; line-height: 1.15; }
+.ui-search { position: relative; flex: 0 1 280px; min-width: 160px; }
+.ui-search input {
+  width: 100%;
+  min-height: 38px;
+  padding: 0 12px 0 36px;
+  border-radius: var(--r-item);
+  background: var(--elev);
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--elev-edge);
+}
+.ui-search input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+.ui-search .ui-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--muted); pointer-events: none; }
+.ui-content {
+  width: 100%;
+  max-width: 1320px;
+  padding: 0 var(--s6) var(--s6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+}
+
+@media (max-width: 980px) {
+  .ui-app { grid-template-columns: var(--sidebar-w-compact) minmax(0, 1fr); }
+  .ui-sidebar { align-items: center; padding: 12px 8px; }
+  .ui-brand { padding: 4px 0 12px; }
+  .ui-brand span, .ui-nav-item span, .ui-sidebar-foot .ui-switch-label { display: none; }
+  .ui-nav-item { justify-content: center; padding: 0; width: 44px; min-height: 44px; }
+  .ui-nav-sep { width: 28px; margin: 6px 0; }
+}
+@media (max-width: 980px) and (min-width: 641px) {
+  .ui-nav-item[data-tip]:hover::after, .ui-nav-item[data-tip]:focus-visible::after {
+    content: attr(data-tip); position: fixed; left: calc(var(--sidebar-w-compact) + 8px); padding: 6px 10px; border-radius: var(--r-pill);
+    background: var(--elev); color: var(--ink); box-shadow: inset 0 0 0 1px var(--elev-edge), var(--shadow-elev); white-space: nowrap; font-size: var(--fs-small); z-index: 20; pointer-events: none;
+  }
+}
+@media (max-width: 640px) {
+  .ui-app { grid-template-columns: 1fr; }
+  .ui-sidebar {
+    position: static; height: auto; flex-direction: row; align-items: center;
+    overflow-x: auto; padding: 8px 12px; border-right: 0; border-bottom: 1px solid var(--hairline); gap: 6px;
+  }
+  .ui-sidebar-foot { margin-top: 0; margin-left: auto; padding-top: 0; border-top: 0; flex-direction: row; align-items: center; gap: 6px; }
+  .ui-brand { padding: 0 4px 0 0; }
+  .ui-nav-sep { display: none; }
+  .ui-nav-item { width: auto; flex: none; min-width: 44px; min-height: 44px; padding: 0 10px; }
+  .ui-topbar { padding: 14px 16px 10px; gap: 8px; }
+  .ui-content { padding: 0 16px 20px; }
+  .ui-search { flex: 1 1 100%; }
+  .ui-input, .ui-select, .ui-textarea, .ui-search input { font-size: 16px; min-height: 44px; }
+  .ui-btn { min-height: 40px; }
+}
+
+/* ---- Matte Studio Surfaces ---- */
+.ui-card {
+  background: var(--surface);
+  border-radius: var(--r-card);
+  padding: 18px 20px;
+  box-shadow: inset 0 0 0 1px var(--edge), var(--shadow-card);
+}
+.ui-card-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); margin-bottom: var(--s3); flex-wrap: wrap; }
+.ui-sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); margin-bottom: var(--s3); flex-wrap: wrap; }
+.ui-grid { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.ui-grid-2 { display: grid; gap: var(--s4); grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); }
+@media (max-width: 480px) { .ui-grid, .ui-grid-2 { grid-template-columns: 1fr; } }
+
+/* Studio Metric Cards (matte elevation, no pastel rainbow) */
+.ui-stat {
+  background: var(--surface);
+  border-radius: var(--r-card);
+  padding: 16px 18px;
+  box-shadow: inset 0 0 0 1px var(--edge), var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ui-stat-label { font-size: var(--fs-small); color: var(--muted); font-weight: 500; }
+.ui-stat-value { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; font-variant-numeric: tabular-nums; color: var(--ink); }
+.ui-stat-value.ok { color: var(--ok); }
+.ui-stat-value.warn { color: var(--warn); }
+.ui-stat-note { font-size: var(--fs-small); color: var(--muted); }
+
+/* ---- Studio Buttons ---- */
+.ui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: var(--r-btn);
+  border: 0;
+  background: var(--elev);
+  color: var(--ink);
+  font-weight: 500;
+  box-shadow: inset 0 0 0 1px var(--elev-edge), var(--shadow-elev);
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color .14s ease, box-shadow .14s ease, transform .16s var(--spring);
+}
+.ui-btn:hover:not(:disabled) { background: var(--btn-hover); }
+.ui-btn:active:not(:disabled) { background: var(--btn-press); transform: scale(.98); }
+.ui-btn.primary { background: var(--accent); color: var(--on-accent); font-weight: 600; box-shadow: none; }
+.ui-btn.primary:hover:not(:disabled) { background: var(--accent-hover); }
+.ui-btn.primary:active:not(:disabled) { background: var(--accent-press); }
+.ui-btn.danger { background: var(--danger-soft); color: var(--danger); box-shadow: inset 0 0 0 1px var(--danger-edge); }
+.ui-btn.danger:hover:not(:disabled) { background: var(--danger-soft); box-shadow: inset 0 0 0 1.5px var(--danger); }
+.ui-btn:disabled, .ui-btn[aria-disabled="true"] { background: var(--disabled-bg); color: var(--disabled-fg); box-shadow: none; cursor: default; }
+.ui-actions { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
+
+/* ---- Forms ---- */
+.ui-field { display: flex; flex-direction: column; gap: 6px; margin: 0 0 var(--s3); min-width: 0; }
+.ui-field > label { color: var(--muted); font-size: var(--fs-small); font-weight: 500; }
+.ui-input, .ui-select, .ui-textarea {
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 12px;
+  background: var(--input);
+  color: var(--ink);
+  border: 0;
+  border-radius: var(--r-btn);
+  box-shadow: inset 0 0 0 1px var(--elev-edge);
+}
+.ui-select { padding-right: 26px; }
+.ui-select option, .ui-select optgroup { background: var(--surface); color: var(--ink); }
+.ui-textarea { min-height: 84px; resize: vertical; }
+.ui-input:focus-visible, .ui-select:focus-visible, .ui-textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+.ui-input::placeholder, .ui-textarea::placeholder { color: var(--muted); opacity: .85; }
+.ui-input:disabled, .ui-select:disabled, .ui-textarea:disabled { background: var(--disabled-bg); color: var(--disabled-fg); }
+.ui-form-row { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+
+/* ---- Studio Switch ---- */
+.ui-switch { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; position: relative; min-height: 36px; }
+.ui-switch input { position: absolute; opacity: 0; width: 40px; height: 24px; margin: 0; cursor: pointer; }
+.ui-switch-track {
+  width: 40px;
+  height: 22px;
+  border-radius: var(--r-full);
+  background: var(--track-off);
+  position: relative;
+  flex: none;
+  transition: background-color .14s ease;
+}
+.ui-switch-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--r-full);
+  background: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .26);
+  transition: transform .14s ease;
+}
+.ui-switch input:checked + .ui-switch-track { background: var(--accent); }
+.ui-switch input:checked + .ui-switch-track .ui-switch-knob { transform: translateX(18px); }
+.ui-switch input:focus-visible + .ui-switch-track { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ui-switch input:disabled + .ui-switch-track { opacity: .5; }
+
+/* ---- Tables ---- */
+.ui-table-wrap { overflow-x: auto; background: var(--sunken); border-radius: var(--r-tile); box-shadow: inset 0 0 0 1px var(--edge); }
+.ui-table { width: 100%; border-collapse: collapse; background: var(--surface); }
+.ui-table th { text-align: left; font-weight: 600; background: var(--header-bg); padding: 10px 12px; white-space: nowrap; font-size: var(--fs-small); color: var(--muted); }
+.ui-table td { padding: 10px 12px; border-top: 1px solid var(--hairline); vertical-align: middle; }
+.ui-table tr[aria-selected="true"] td, .ui-table tr.is-selected td { background: var(--accent-soft); }
+.ui-table tr.is-custom td { background: var(--accent-soft); }
+.ui-table tr.is-custom td:first-child { font-weight: 600; box-shadow: inset 3px 0 0 var(--accent); }
+.ui-table tr.is-default td:first-child { color: var(--muted); }
+.ui-empty { padding: 24px 16px; text-align: center; color: var(--muted); }
+
+/* ---- Studio Matte Pills & Notices ---- */
+.ui-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  background: var(--elev);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--elev-edge);
+  white-space: nowrap;
+}
+.ui-pill.ok { background: var(--ok-soft); color: var(--ok); box-shadow: none; }
+.ui-pill.warn { background: var(--warn-soft); color: var(--warn); box-shadow: none; }
+.ui-pill.danger { background: var(--danger-soft); color: var(--danger); box-shadow: none; }
+
+.ui-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-radius: var(--r-tile);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+.ui-notice.ok { background: var(--ok-soft); color: var(--ok); box-shadow: none; }
+.ui-notice.warn { background: var(--warn-soft); color: var(--warn); box-shadow: none; }
+.ui-notice.danger { background: var(--danger-soft); color: var(--danger); box-shadow: inset 0 0 0 1px var(--danger-edge); }
+
+/* ---- Log Console ---- */
+.ui-console {
+  background: var(--sunken);
+  border-radius: var(--r-card);
+  box-shadow: inset 0 0 0 1px var(--edge);
+  overflow: hidden;
+}
+.ui-console > summary {
+  cursor: pointer;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  list-style: none;
+  background: var(--surface);
+  font-weight: 500;
+}
+.ui-console > summary::-webkit-details-marker { display: none; }
+.ui-console-chev { width: 16px; height: 16px; color: var(--muted); transition: transform .14s ease; flex: none; }
+.ui-console[open] .ui-console-chev { transform: rotate(90deg); }
+.ui-log {
+  margin: 0;
+  padding: 12px 16px;
+  font: 12.5px/1.5 var(--mono);
+  color: var(--console-ink);
+  max-height: 220px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ---- Lists & Android TV Hub specifics ---- */
+.ui-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.ui-list-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--r-tile);
+  flex-wrap: wrap;
+  transition: background-color .12s ease;
+}
+.ui-list-row:hover { background: var(--header-bg); }
+.ui-list-row.is-selected { background: var(--accent-soft); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.ui-list-main { flex: 1 1 160px; min-width: 0; }
+.ui-list-title { font-weight: 500; overflow-wrap: anywhere; }
+.ui-list-meta { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 2px; overflow-wrap: anywhere; }
+
+.atv-auth-wrap { min-height: 100vh; display: grid; place-items: center; padding: var(--s4); }
+.atv-auth-card { width: 100%; max-width: 420px; }
+.atv-split { display: grid; gap: var(--s4); grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr); align-items: start; }
+@media (max-width: 960px) { .atv-split { grid-template-columns: 1fr; } }
+
+.atv-box-grid { display: grid; gap: var(--s4); grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+@media (max-width: 480px) { .atv-box-grid { grid-template-columns: 1fr; } }
+.atv-box-card {
+  background: var(--surface);
+  border-radius: var(--r-card);
+  padding: 18px 20px;
+  box-shadow: inset 0 0 0 1px var(--edge), var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.atv-box-facts {
+  display: grid;
+  grid-template-columns: minmax(64px, .65fr) minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 10px 12px;
+  padding: 10px 12px;
+  border-radius: var(--r-tile);
+  background: var(--sunken);
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+@media (max-width: 480px) { .atv-box-facts { grid-template-columns: 1fr 1fr; } }
+.atv-box-facts > div { min-width: 0; }
+.atv-fact-k { font-size: 11.5px; color: var(--muted); overflow-wrap: anywhere; }
+.atv-fact-v { font-size: 13.5px; font-weight: 500; color: var(--ink); overflow-wrap: anywhere; }
+.atv-fact-v.now { color: var(--warm-ink); }
+
+.atv-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: var(--s3); }
+.atv-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: var(--r-btn);
+  border: 0;
+  background: var(--elev);
+  color: var(--ink);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  box-shadow: inset 0 0 0 1px var(--elev-edge);
+  cursor: pointer;
+  transition: background-color .14s ease, box-shadow .14s ease, transform .16s var(--spring);
+}
+.atv-chip:hover { background: var(--btn-hover); }
+.atv-chip:active { background: var(--btn-press); transform: scale(.97); }
+.atv-chip.is-active { background: var(--accent-soft); box-shadow: inset 0 0 0 1.5px var(--accent); }
+
+.atv-uri-row { display: grid; gap: var(--s3); grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); }
+@media (max-width: 640px) { .atv-uri-row { grid-template-columns: 1fr; } }
+.atv-km-select { width: 100%; min-width: 210px; max-width: 260px; }
+
+.atv-code-row { display: flex; gap: var(--s2); align-items: center; flex-wrap: wrap; }
+.atv-code-input { max-width: 164px; font-family: var(--mono); font-size: 16px; font-weight: 600; letter-spacing: .08em; }
+.atv-check-list { display: flex; flex-direction: column; gap: 6px; margin: var(--s2) 0 var(--s3); }
+.atv-banner { margin: 0; }
+.atv-km-cell { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<div id="authView" class="atv-auth-wrap ui-hidden">
+  <div class="ui-card atv-auth-card">
+    <div class="ui-brand" style="padding:0 0 14px">
+      <div class="ui-brand-mark" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+      <span>Android TV Hub</span>
+    </div>
+    <h1 id="authTitle" style="font-size:20px;margin-bottom:6px">Sign in</h1>
+    <p id="authSubtitle" class="ui-hint ui-small" style="margin:0 0 16px">Use the shared Crestron driver password.</p>
+    <div id="authNotice" class="ui-notice danger ui-hidden" role="alert" style="margin-bottom:12px"></div>
+    <form id="authForm">
+      <div id="codeField" class="ui-field ui-hidden">
+        <label for="setupCodeInput">One-time setup code (from Android TV Setup tile or hub.log)</label>
+        <input id="setupCodeInput" class="ui-input ui-mono" autocomplete="off" placeholder="8-character code">
+      </div>
+      <div class="ui-field">
+        <label for="passwordInput">Password</label>
+        <input id="passwordInput" class="ui-input" type="password" autocomplete="current-password" placeholder="At least 8 characters">
+      </div>
+      <div id="confirmField" class="ui-field ui-hidden">
+        <label for="confirmInput">Confirm password</label>
+        <input id="confirmInput" class="ui-input" type="password" autocomplete="new-password">
+      </div>
+      <div class="ui-actions">
+        <button id="authSubmit" class="ui-btn primary" type="submit">Sign in</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="appView" class="ui-app ui-hidden">
+  <nav class="ui-sidebar" aria-label="Sections">
+    <div class="ui-brand">
+      <div class="ui-brand-mark" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+      <span>Android TV Hub</span>
+    </div>
+    <button class="ui-nav-item" type="button" data-tab="overview" data-tip="Overview" aria-current="page">
+      <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>
+      <span>Overview</span>
+    </button>
+    <div class="ui-nav-sep" role="separator"></div>
+    <button class="ui-nav-item" type="button" data-tab="boxes" data-tip="Pairing &amp; Boxes">
+      <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      <span>Pairing &amp; Boxes</span>
+    </button>
+    <button class="ui-nav-item" type="button" data-tab="activities" data-tip="Activities">
+      <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+      <span>Activities</span>
+    </button>
+    <button class="ui-nav-item" type="button" data-tab="keymaps" data-tip="Button Remap">
+      <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><circle cx="12" cy="9" r="2.5"/><path d="M9 15h6M9 18h6"/></svg>
+      <span>Button Remap</span>
+    </button>
+    <div class="ui-nav-sep" role="separator"></div>
+    <button class="ui-nav-item" type="button" data-tab="settings" data-tip="Connection">
+      <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>Connection</span>
+    </button>
+    <div class="ui-sidebar-foot">
+      <label class="ui-switch" style="padding:0 6px">
+        <input type="checkbox" role="switch" id="themeSwitch" aria-label="Dark mode">
+        <span class="ui-switch-track"><span class="ui-switch-knob"></span></span>
+        <span class="ui-switch-label ui-small">Dark mode</span>
+      </label>
+      <button id="signOutBtn" class="ui-nav-item" type="button" data-tip="Sign out" aria-label="Sign out">
+        <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        <span>Sign out</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="ui-main">
+    <header class="ui-topbar">
+      <h1 id="pageTitle" class="ui-title">Overview</h1>
+      <div class="ui-search">
+        <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="globalSearch" type="search" placeholder="Filter boxes or activities" aria-label="Filter boxes or activities">
+      </div>
+      <button id="refreshBtn" class="ui-btn" type="button">Refresh</button>
+      <button id="topPrimaryBtn" class="ui-btn primary" type="button">New activity</button>
+    </header>
+
+    <main class="ui-content">
+      <div id="flashBanner" class="ui-notice atv-banner ui-hidden" role="status" aria-live="polite"></div>
+
+      <!-- OVERVIEW -->
+      <section id="tab-overview" class="tab-panel">
+        <div class="ui-grid" style="margin-bottom:16px">
+          <div class="ui-stat">
+            <div class="ui-stat-label">Boxes discovered</div>
+            <div id="statBoxes" class="ui-stat-value">&mdash;</div>
+            <div id="statBoxesNote" class="ui-stat-note">Waiting for remote drivers</div>
+          </div>
+          <div class="ui-stat">
+            <div class="ui-stat-label">Paired</div>
+            <div id="statPaired" class="ui-stat-value">&mdash;</div>
+            <div id="statPairedNote" class="ui-stat-note">Pair boxes in Pairing &amp; Boxes</div>
+          </div>
+          <div class="ui-stat">
+            <div class="ui-stat-label">Activities</div>
+            <div id="statActivities" class="ui-stat-value">&mdash;</div>
+            <div id="statActivitiesNote" class="ui-stat-note">Create launchers in Activities</div>
+          </div>
+          <div class="ui-stat">
+            <div class="ui-stat-label">Button remaps</div>
+            <div id="statRemaps" class="ui-stat-value">&mdash;</div>
+            <div id="statRemapsNote" class="ui-stat-note">Customize keys in Button Remap</div>
+          </div>
+        </div>
+
+        <div class="ui-grid-2">
+          <div class="ui-card">
+            <div class="ui-card-head">
+              <h2>Quick launch</h2>
+              <button id="goActivitiesBtn" class="ui-btn" type="button">Manage</button>
+            </div>
+            <ul id="quickLaunchList" class="ui-list"></ul>
+          </div>
+          <div class="ui-card">
+            <div class="ui-card-head">
+              <h2>Recent launches</h2>
+              <span id="crestronLinkPill" class="ui-pill">Crestron API optional</span>
+            </div>
+            <ul id="recentLaunchList" class="ui-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAIRING & BOXES -->
+      <section id="tab-boxes" class="tab-panel ui-hidden">
+        <div style="margin-bottom:16px">
+          <div class="ui-sec-head">
+            <h2>Discovered Android TV boxes</h2>
+            <span class="ui-hint ui-small">Add Android TV Remote or Cable Android TV in Crestron Home first; boxes appear automatically.</span>
+          </div>
+          <div id="boxesContainer"></div>
+        </div>
+
+        <div class="ui-card">
+          <div class="ui-card-head">
+            <h2>Remote key test</h2>
+            <span class="ui-hint ui-small">Send a Remote v2 key or ADB keyevent directly to a paired box.</span>
+          </div>
+          <div class="ui-form-row">
+            <div class="ui-field">
+              <label for="testKeyBox">Target box</label>
+              <select id="testKeyBox" class="ui-select"></select>
+            </div>
+            <div class="ui-field">
+              <label for="testKeySelect">Android key</label>
+              <select id="testKeySelect" class="ui-select"></select>
+            </div>
+            <div class="ui-field">
+              <label for="testKeyHold">Hold duration (ms, 0 for tap)</label>
+              <input id="testKeyHold" class="ui-input ui-num" type="number" min="0" max="5000" step="100" value="0">
+            </div>
+          </div>
+          <div class="ui-actions">
+            <label class="ui-switch">
+              <input id="testKeyAdb" type="checkbox" role="switch">
+              <span class="ui-switch-track"><span class="ui-switch-knob"></span></span>
+              <span>Send via ADB</span>
+            </label>
+            <button id="sendTestKeyBtn" class="ui-btn primary" type="button">Send key</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACTIVITIES -->
+      <section id="tab-activities" class="tab-panel ui-hidden">
+        <div class="atv-split">
+          <div class="ui-card">
+            <div class="ui-card-head">
+              <h2>Configured activities</h2>
+              <button id="newActivityBtn" class="ui-btn primary" type="button">New activity</button>
+            </div>
+            <div id="activitiesList"></div>
+          </div>
+
+          <div class="ui-card">
+            <div class="ui-card-head">
+              <h2 id="actEditorTitle">New activity</h2>
+              <div class="ui-actions">
+                <button id="testActivityBtn" class="ui-btn ui-hidden" type="button">Test launch</button>
+                <button id="deleteActivityBtn" class="ui-btn danger ui-hidden" type="button">Delete</button>
+              </div>
+            </div>
+
+            <div class="ui-field">
+              <label>App catalog</label>
+              <div id="presetChips" class="atv-presets"></div>
+            </div>
+
+            <form id="activityForm">
+              <input id="actId" type="hidden">
+              <div class="ui-form-row">
+                <div class="ui-field">
+                  <label for="actName">Activity name</label>
+                  <input id="actName" class="ui-input" maxlength="40" placeholder="Netflix, Watch YouTube..." required>
+                </div>
+                <div class="ui-field">
+                  <label for="actBoxIp">Target box</label>
+                  <select id="actBoxIp" class="ui-select"></select>
+                </div>
+              </div>
+
+              <div class="ui-form-row">
+                <div class="ui-field">
+                  <label for="actIcon">Crestron tile icon</label>
+                  <select id="actIcon" class="ui-select"></select>
+                </div>
+                <div class="ui-field">
+                  <label for="actLaunchMode">Launch method</label>
+                  <select id="actLaunchMode" class="ui-select">
+                    <option value="auto">Auto (App Link, fallback to ADB)</option>
+                    <option value="applink">App Link URI (Remote Protocol v2)</option>
+                    <option value="adb">ADB package / activity</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="atv-uri-row">
+                <div class="ui-field">
+                  <label for="actUri">App Link URI</label>
+                  <input id="actUri" class="ui-input ui-mono" placeholder="netflix:// or https://www.youtube.com">
+                </div>
+                <div class="ui-field">
+                  <label for="actAdbTarget">ADB package or package/activity (optional)</label>
+                  <input id="actAdbTarget" class="ui-input ui-mono" list="installedAppsDatalist" placeholder="com.netflix.ninja/.MainActivity">
+                  <datalist id="installedAppsDatalist"></datalist>
+                </div>
+              </div>
+
+              <div class="ui-form-row">
+                <div class="ui-field">
+                  <label for="actDelay">Launch delay (ms)</label>
+                  <input id="actDelay" class="ui-input ui-num" type="number" min="0" max="10000" step="250" value="1500">
+                </div>
+                <div class="ui-field" style="justify-content:flex-end">
+                  <label class="ui-switch">
+                    <input id="actPowerOn" type="checkbox" role="switch" checked>
+                    <span class="ui-switch-track"><span class="ui-switch-knob"></span></span>
+                    <span>Wake box before launching</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="atv-check-list">
+                <label class="ui-switch">
+                  <input id="actShowInBox" type="checkbox" role="switch" checked>
+                  <span class="ui-switch-track"><span class="ui-switch-knob"></span></span>
+                  <span>Show button on box's App Launcher tile</span>
+                </label>
+                <label class="ui-switch">
+                  <input id="actPinAsTile" type="checkbox" role="switch">
+                  <span class="ui-switch-track"><span class="ui-switch-knob"></span></span>
+                  <span>Pin as standalone Crestron Home tile (one-tap launch)</span>
+                </label>
+                <label class="ui-switch">
+                  <input id="actSwitchSource" type="checkbox" role="switch">
+                  <span class="ui-switch-track"><span class="ui-switch-knob"></span></span>
+                  <span>Switch Crestron Home room source before launching</span>
+                </label>
+              </div>
+
+              <div id="sourceSwitchFields" class="ui-form-row ui-hidden">
+                <div class="ui-field">
+                  <label for="actRoomSelect">Crestron Home media room</label>
+                  <select id="actRoomSelect" class="ui-select"></select>
+                </div>
+                <div class="ui-field">
+                  <label for="actSourceSelect">Source to select</label>
+                  <select id="actSourceSelect" class="ui-select"></select>
+                </div>
+              </div>
+
+              <div class="ui-actions" style="margin-top:8px">
+                <button id="saveActivityBtn" class="ui-btn primary" type="submit">Save activity</button>
+                <button id="resetActivityFormBtn" class="ui-btn" type="button">Cancel</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- BUTTON REMAP -->
+      <section id="tab-keymaps" class="tab-panel ui-hidden">
+        <div class="ui-card">
+          <div class="ui-card-head">
+            <h2>Remote button customization</h2>
+            <div class="ui-actions">
+              <label for="keymapScope" class="ui-small ui-hint">Apply to</label>
+              <select id="keymapScope" class="ui-select" style="width:auto;min-width:210px"></select>
+              <button id="saveKeymapsBtn" class="ui-btn primary" type="button">Save remaps</button>
+              <button id="resetKeymapsBtn" class="ui-btn danger" type="button">Reset all to default</button>
+            </div>
+          </div>
+          <p class="ui-hint ui-small" style="margin:0 0 12px">Remap any Crestron Home remote button to an Android key, a long-press hold, an ADB keyevent, or one of your configured activities. Changes apply to running remote drivers within a second.</p>
+          <div class="ui-table-wrap">
+            <table class="ui-table">
+              <thead>
+                <tr>
+                  <th>Crestron button</th>
+                  <th>Built-in default</th>
+                  <th>Action</th>
+                  <th>Target</th>
+                </tr>
+              </thead>
+              <tbody id="keymapTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="tab-settings" class="tab-panel ui-hidden">
+        <div class="ui-grid-2">
+          <div class="ui-card">
+            <div class="ui-card-head">
+              <h2>Crestron Home REST API</h2>
+              <span id="connStatusPill" class="ui-pill">Not configured</span>
+            </div>
+            <p class="ui-hint ui-small" style="margin:0 0 12px">Optional. Needed only if an activity should select the room's AV source before launching an app. Shared with Tile Studio and Scheduler.</p>
+            <form id="connForm">
+              <div class="ui-field">
+                <label for="connHost">Processor IP or hostname</label>
+                <input id="connHost" class="ui-input ui-mono" placeholder="127.0.0.1 or processor IP">
+              </div>
+              <div class="ui-field">
+                <label for="connToken">Web API token (leave blank to keep saved token)</label>
+                <input id="connToken" class="ui-input ui-mono" type="password" autocomplete="off" placeholder="Crestron Home Web API token">
+              </div>
+              <div class="ui-actions">
+                <button class="ui-btn primary" type="submit">Save connection</button>
+                <button id="testConnBtn" class="ui-btn" type="button">Test &amp; load rooms</button>
+              </div>
+            </form>
+            <div id="mediaRoomsSummary" class="ui-small ui-hint" style="margin-top:12px"></div>
+          </div>
+
+          <div class="ui-card">
+            <div class="ui-card-head">
+              <h2>Web page password</h2>
+            </div>
+            <p class="ui-hint ui-small" style="margin:0 0 12px">Shared across all Stray Dev web-enabled Crestron drivers on this processor.</p>
+            <form id="pwdForm">
+              <div class="ui-field">
+                <label for="curPwd">Current password</label>
+                <input id="curPwd" class="ui-input" type="password" autocomplete="current-password" required>
+              </div>
+              <div class="ui-field">
+                <label for="newPwd">New password (at least 8 characters)</label>
+                <input id="newPwd" class="ui-input" type="password" autocomplete="new-password" required>
+              </div>
+              <div class="ui-actions">
+                <button class="ui-btn primary" type="submit">Change password</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <details id="logConsole" class="ui-console">
+        <summary>
+          <svg class="ui-icon ui-console-chev" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+          <span>Driver log</span>
+          <span id="logPill" class="ui-pill ok">Connected</span>
+          <span id="versionLabel" class="ui-small ui-hint ui-num" style="margin-left:auto"></span>
+        </summary>
+        <pre id="logPre" class="ui-log"></pre>
+      </details>
+    </main>
+  </div>
+</div>
+
+<script>
+(function () {
+  var THEME_KEY = "crestron_theme";
+  var TOKEN_KEY = "crestron_session";
+  var VALID_TABS = { overview: 1, boxes: 1, activities: 1, keymaps: 1, settings: 1 };
+  var state = {
+    token: "",
+    setupNeeded: false,
+    tab: "overview",
+    search: "",
+    status: null,
+    boxes: [],
+    activities: [],
+    catalog: { presets: [], icons: [], buttons: [], androidKeys: [] },
+    keymaps: {},
+    mediaRooms: [],
+    editingId: "",
+    keymapScope: "default",
+    pollTimer: null,
+    loadError: "",
+    offline: false
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = String(text);
+    return n;
+  }
+
+  // Theme switch
+  function getTheme() { try { return localStorage.getItem(THEME_KEY) || "dark"; } catch (e) { return "dark"; } }
+  function applyTheme(v) {
+    document.documentElement.setAttribute("data-theme", v);
+    var sw = $("themeSwitch");
+    if (sw) sw.checked = (v === "dark") || (v === "system" && !(window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches));
+  }
+  function setTheme(v) { try { localStorage.setItem(THEME_KEY, v); } catch (e) {} applyTheme(v); }
+
+  function loadToken() { try { return sessionStorage.getItem(TOKEN_KEY) || ""; } catch (e) { return ""; } }
+  function saveToken(t) { state.token = t || ""; try { if (t) sessionStorage.setItem(TOKEN_KEY, t); else sessionStorage.removeItem(TOKEN_KEY); } catch (e) {} }
+
+  function flash(msg, kind, actionLabel, actionFn) {
+    var b = $("flashBanner");
+    clear(b);
+    if (!msg) { b.classList.add("ui-hidden"); return; }
+    b.className = "ui-notice atv-banner" + (kind ? " " + kind : "");
+    b.appendChild(el("span", "", msg));
+    if (actionLabel && typeof actionFn === "function") {
+      var btn = el("button", "ui-btn", actionLabel);
+      btn.type = "button";
+      btn.addEventListener("click", function () { actionFn(); });
+      b.appendChild(btn);
+    }
+    b.classList.remove("ui-hidden");
+  }
+
+  function setOnlineState(ok, errMsg) {
+    state.offline = !ok;
+    var p = $("logPill");
+    if (!p) return;
+    if (ok) {
+      p.className = "ui-pill ok";
+      p.textContent = "Connected";
+    } else {
+      p.className = "ui-pill warn";
+      p.textContent = "Offline";
+      if (errMsg) flash("Connection to processor lost: " + errMsg, "warn", "Retry", function () { loadAll(); });
+    }
+  }
+
+  function api(method, path, body) {
+    var headers = {};
+    if (state.token) headers["X-Crestron-Session"] = state.token;
+    var opts = { method: method, headers: headers };
+    if (body !== undefined) {
+      headers["Content-Type"] = "application/json";
+      opts.body = JSON.stringify(body);
+    }
+    return fetch(path, opts).then(function (r) {
+      return r.text().then(function (txt) {
+        var data = {};
+        try { data = txt ? JSON.parse(txt) : {}; } catch (e) { data = { error: txt || ("HTTP " + r.status) }; }
+        if (r.status === 401 && path.indexOf("api/auth/") !== 0) {
+          saveToken("");
+          showAuth(false, "Session expired. Sign in again.");
+          throw new Error("Sign in required.");
+        }
+        if (!r.ok) throw new Error(data.error || ("HTTP " + r.status));
+        return data;
+      });
+    });
+  }
+
+  // ---- Auth ----
+  function showAuth(setupNeeded, errMsg) {
+    state.setupNeeded = !!setupNeeded;
+    stopPolling();
+    $("appView").classList.add("ui-hidden");
+    $("authView").classList.remove("ui-hidden");
+    $("authTitle").textContent = setupNeeded ? "First-time setup" : "Sign in";
+    $("authSubtitle").textContent = setupNeeded
+      ? "Enter the one-time setup code from the Android TV Setup tile and choose a password."
+      : "Use the shared Crestron driver password to open Android TV Hub.";
+    $("authSubmit").textContent = setupNeeded ? "Set password" : "Sign in";
+    $("codeField").classList.toggle("ui-hidden", !setupNeeded);
+    $("confirmField").classList.toggle("ui-hidden", !setupNeeded);
+    var n = $("authNotice");
+    if (errMsg) { n.textContent = errMsg; n.classList.remove("ui-hidden"); }
+    else n.classList.add("ui-hidden");
+  }
+
+  function enterApp() {
+    $("authView").classList.add("ui-hidden");
+    $("appView").classList.remove("ui-hidden");
+    var initialTab = tabFromHash();
+    setTab(initialTab, true);
+    loadAll().then(startPolling);
+  }
+
+  function startPolling() {
+    stopPolling();
+    state.pollTimer = setInterval(function () {
+      if (document.hidden) return;
+      refreshDynamic();
+    }, 3000);
+  }
+  function stopPolling() {
+    if (state.pollTimer) { clearInterval(state.pollTimer); state.pollTimer = null; }
+  }
+
+  // ---- Tabs & URL hash routing ----
+  var TAB_TITLES = {
+    overview: "Overview",
+    boxes: "Pairing & Boxes",
+    activities: "Activities",
+    keymaps: "Button Remap",
+    settings: "Connection"
+  };
+
+  var TAB_SEARCH_PLACEHOLDERS = {
+    overview: "Filter activities",
+    boxes: "Filter boxes",
+    activities: "Filter activities",
+    keymaps: "Filter buttons",
+    settings: "Filter"
+  };
+
+  function tabFromHash() {
+    var h = (location.hash || "").replace(/^#/, "").toLowerCase();
+    return VALID_TABS[h] ? h : "overview";
+  }
+
+  function setTab(name, skipHash) {
+    if (!VALID_TABS[name]) name = "overview";
+    state.tab = name;
+    flash("");
+    $("pageTitle").textContent = TAB_TITLES[name] || "Overview";
+    var srch = $("globalSearch");
+    if (srch) {
+      var ph = TAB_SEARCH_PLACEHOLDERS[name] || "Filter";
+      srch.placeholder = ph;
+      srch.setAttribute("aria-label", ph);
+      srch.parentElement.classList.toggle("ui-hidden", name === "settings");
+    }
+    document.querySelectorAll(".tab-panel").forEach(function (p) {
+      p.classList.toggle("ui-hidden", p.id !== "tab-" + name);
+    });
+    document.querySelectorAll(".ui-nav-item[data-tab]").forEach(function (b) {
+      var active = b.getAttribute("data-tab") === name;
+      if (active) b.setAttribute("aria-current", "page");
+      else b.removeAttribute("aria-current");
+    });
+    $("topPrimaryBtn").classList.toggle("ui-hidden", name !== "overview");
+    if (!skipHash && location.hash !== "#" + name) {
+      try { history.pushState(null, "", "#" + name); } catch (e) { location.hash = "#" + name; }
+    }
+    if (name === "keymaps") renderKeymaps();
+  }
+
+  // ---- Data loading ----
+  function loadAll() {
+    state.loadError = "";
+    return Promise.all([
+      api("GET", "api/catalog"),
+      api("GET", "api/status"),
+      api("GET", "api/boxes"),
+      api("GET", "api/activities"),
+      api("GET", "api/keymaps"),
+      api("GET", "api/connection"),
+      api("GET", "api/log")
+    ]).then(function (res) {
+      state.catalog = res[0];
+      state.status = res[1];
+      state.boxes = res[2].boxes || [];
+      state.activities = res[3].activities || [];
+      state.keymaps = res[4].keymaps || {};
+      setOnlineState(true);
+      renderConnection(res[5]);
+      renderLog(res[6].lines || []);
+      populateStaticSelects();
+      renderAll();
+      if (res[5].host && res[5].hasToken) loadMediaRooms(true);
+    }).catch(function (e) {
+      state.loadError = e.message || "Could not reach processor.";
+      setOnlineState(false, state.loadError);
+      renderAll();
+    });
+  }
+
+  function refreshDynamic() {
+    return Promise.all([
+      api("GET", "api/status"),
+      api("GET", "api/boxes"),
+      api("GET", "api/activities"),
+      api("GET", "api/log")
+    ]).then(function (res) {
+      state.status = res[0];
+      state.boxes = res[1].boxes || [];
+      state.activities = res[2].activities || [];
+      state.loadError = "";
+      if (state.offline) { setOnlineState(true); flash(""); }
+      renderLog(res[3].lines || []);
+      renderOverview();
+      renderBoxes();
+      renderActivitiesList();
+      refreshBoxSelects();
+    }).catch(function (e) {
+      setOnlineState(false, e && e.message ? e.message : "Processor unreachable");
+    });
+  }
+
+  function loadMediaRooms(silent) {
+    return api("GET", "api/mediarooms").then(function (res) {
+      state.mediaRooms = res.mediaRooms || [];
+      populateRoomSelects();
+      var summary = $("mediaRoomsSummary");
+      summary.textContent = state.mediaRooms.length > 0
+        ? "Loaded " + state.mediaRooms.length + " media room(s) from Crestron Home."
+        : "Connected, no media rooms returned.";
+    }).catch(function (e) {
+      if (!silent) flash(e.message, "warn");
+    });
+  }
+
+  function renderAll() {
+    renderOverview();
+    renderBoxes();
+    renderActivitiesList();
+    refreshBoxSelects();
+    renderKeymaps();
+  }
+
+  // ---- Overview ----
+  function renderOverview() {
+    var st = state.status;
+    if (!st) return;
+    $("versionLabel").textContent = "v" + (st.version || "0.1.3");
+    $("statBoxes").textContent = String(st.boxCount);
+    $("statBoxes").className = "ui-stat-value" + (st.boxCount > 0 && st.onlineCount === st.boxCount ? " ok" : "");
+    $("statBoxesNote").textContent = st.boxCount === 0 ? "Add remote driver in Crestron Home" : (st.onlineCount + " online");
+
+    $("statPaired").textContent = st.pairedCount + " / " + st.boxCount;
+    $("statPaired").className = "ui-stat-value" + (st.boxCount > 0 && st.pairedCount === st.boxCount ? " ok" : (st.boxCount > 0 ? " warn" : ""));
+    $("statPairedNote").textContent = st.pairedCount === st.boxCount && st.boxCount > 0 ? "All boxes paired" : "Open Pairing & Boxes to pair";
+
+    $("statActivities").textContent = String(st.activityCount);
+    $("statActivitiesNote").textContent = st.pinnedCount + " pinned as standalone tiles";
+    $("statRemaps").textContent = String(st.remapCount);
+    $("statRemapsNote").textContent = st.remapCount > 0 ? "Synced to remote drivers" : "Using built-in defaults";
+
+    var pill = $("crestronLinkPill");
+    if (st.crestronConnected) {
+      pill.className = "ui-pill ok";
+      pill.textContent = "Crestron API linked";
+    } else {
+      pill.className = "ui-pill";
+      pill.textContent = "Crestron API optional";
+    }
+
+    var ql = $("quickLaunchList");
+    clear(ql);
+    if (state.loadError && state.activities.length === 0) {
+      ql.appendChild(el("li", "ui-empty", "Could not load activities: " + state.loadError));
+    } else {
+      var acts = filterItems(state.activities, function (a) { return a.name + " " + a.boxIp; });
+      if (acts.length === 0) {
+        ql.appendChild(el("li", "ui-empty", "No activities configured yet. Select New activity to add Netflix, YouTube, Plex, or any custom app."));
+      } else {
+        acts.slice(0, 8).forEach(function (a) {
+          var li = el("li", "ui-list-row");
+          var main = el("div", "ui-list-main");
+          main.appendChild(el("div", "ui-list-title", a.name));
+          var meta = el("div", "ui-list-meta ui-small ui-hint");
+          meta.appendChild(el("span", "ui-mono", a.boxIp || "First available box"));
+          if (a.switchSource && a.mediaRoomName) meta.appendChild(el("span", "", a.mediaRoomName));
+          main.appendChild(meta);
+          li.appendChild(main);
+          if (a.active) li.appendChild(el("span", "ui-pill ok", "Active"));
+          var btn = el("button", "ui-btn", "Launch");
+          btn.type = "button";
+          btn.addEventListener("click", function () { launchActivity(a.id, a.name); });
+          li.appendChild(btn);
+          ql.appendChild(li);
+        });
+      }
+    }
+
+    var rl = $("recentLaunchList");
+    clear(rl);
+    var rec = st.recentLaunches || [];
+    if (rec.length === 0) {
+      rl.appendChild(el("li", "ui-empty", "No launches yet. Select Launch on an activity or tap a Crestron Home tile."));
+    } else {
+      rec.slice(0, 8).forEach(function (r) {
+        var li = el("li", "ui-list-row");
+        var main = el("div", "ui-list-main");
+        main.appendChild(el("div", "ui-list-title", r.activityName + (r.boxIp ? " (" + r.boxIp + ")" : "")));
+        var meta = el("div", "ui-list-meta ui-small ui-hint");
+        meta.appendChild(el("span", "ui-num", r.time));
+        meta.appendChild(el("span", "", r.message));
+        main.appendChild(meta);
+        li.appendChild(main);
+        li.appendChild(el("span", "ui-pill " + (r.ok ? "ok" : "danger"), r.ok ? "Sent" : "Failed"));
+        rl.appendChild(li);
+      });
+    }
+  }
+
+  // ---- Pairing & Boxes ----
+  function renderBoxes() {
+    var wrap = $("boxesContainer");
+    var activeInput = document.activeElement;
+    var activeCodeFolder = activeInput && activeInput.getAttribute("data-code-folder");
+    var savedCodes = {};
+    wrap.querySelectorAll("input[data-code-folder]").forEach(function (inp) {
+      savedCodes[inp.getAttribute("data-code-folder")] = inp.value;
+    });
+
+    clear(wrap);
+    if (state.loadError && state.boxes.length === 0) {
+      wrap.appendChild(el("div", "ui-notice danger", "Could not load boxes: " + state.loadError));
+      return;
+    }
+
+    var boxes = filterItems(state.boxes, function (b) { return b.displayName + " " + b.ip + " " + b.kindLabel; });
+    if (boxes.length === 0) {
+      var emptyCard = el("div", "ui-card");
+      emptyCard.appendChild(el("div", "ui-empty", "No Android TV or Cable Android TV drivers are reporting yet. Add a remote driver in Crestron Home Setup, then select Refresh."));
+      wrap.appendChild(emptyCard);
+      return;
+    }
+
+    var grid = el("div", "atv-box-grid");
+    boxes.forEach(function (b) {
+      var card = el("div", "atv-box-card");
+
+      var head = el("div", "ui-card-head");
+      head.style.marginBottom = "0";
+      var left = el("div");
+      left.appendChild(el("h3", "", b.displayName));
+      var sub = el("div", "ui-list-meta ui-small ui-hint");
+      sub.appendChild(el("span", "ui-mono", b.ip));
+      sub.appendChild(el("span", "", b.kindLabel));
+      left.appendChild(sub);
+      head.appendChild(left);
+
+      var statusCls = b.paired && b.online ? "ok" : (b.state === "waiting_for_code" ? "warn" : (b.state === "error" ? "danger" : ""));
+      var statusText = (b.stateLabel || "").replace(/\s*·\s*/g, ", ").replace(/\s*—\s*/g, ": ");
+      head.appendChild(el("span", "ui-pill " + statusCls, statusText));
+      card.appendChild(head);
+
+      // Structured telemetry bar (replaces middot-chained string)
+      var facts = el("div", "atv-box-facts");
+      var fPower = el("div");
+      fPower.appendChild(el("div", "atv-fact-k", "Power"));
+      fPower.appendChild(el("div", "atv-fact-v", b.power && b.power !== "unknown" ? (b.power === "on" ? "On" : "Standby") : "Unknown"));
+      facts.appendChild(fPower);
+
+      var fApp = el("div");
+      fApp.appendChild(el("div", "atv-fact-k", "Active app"));
+      if (b.online && b.currentAppName) {
+        fApp.appendChild(el("div", "atv-fact-v now", b.currentAppName));
+        if (b.currentApp && b.currentApp !== b.currentAppName) {
+          fApp.appendChild(el("div", "atv-fact-k ui-mono", b.currentApp));
+        }
+      } else {
+        fApp.appendChild(el("div", "atv-fact-v", b.trackAppEnabled ? "Idle" : "Tracking off"));
+      }
+      facts.appendChild(fApp);
+
+      var fAdb = el("div");
+      fAdb.appendChild(el("div", "atv-fact-k", "ADB"));
+      var adbText = b.adbEnabled ? (b.adbState || "enabled") : "Off";
+      if (b.installedApps && b.installedApps.length > 0) adbText += " (" + b.installedApps.length + " apps)";
+      fAdb.appendChild(el("div", "atv-fact-v", adbText));
+      facts.appendChild(fAdb);
+      card.appendChild(facts);
+
+      if (b.state === "error" || b.lastError) {
+        var errMsg = b.lastError
+          ? ("Pairing error: " + b.lastError + ". Verify the box IP and that the processor can reach port 6467.")
+          : "Pairing failed. Verify the box is awake and reachable from this processor, then try again.";
+        card.appendChild(el("div", "ui-notice danger ui-small", errMsg));
+      }
+
+      var actions = el("div", "ui-actions");
+      var startBtn = el("button", (b.paired || b.state === "waiting_for_code") ? "ui-btn" : "ui-btn primary", b.paired ? "Re-pair" : "Start pairing");
+      startBtn.type = "button";
+      startBtn.disabled = b.state === "starting_pairing" || b.state === "submitting_code";
+      startBtn.addEventListener("click", function () {
+        api("POST", "api/boxes/pair/start", { folder: b.folder }).then(function (r) {
+          flash(r.message || "Pairing started.", "ok");
+          refreshDynamic();
+        }).catch(function (e) { flash(e.message, "danger"); });
+      });
+      actions.appendChild(startBtn);
+
+      if (b.state === "waiting_for_code" || b.state === "starting_pairing") {
+        var cancelBtn = el("button", "ui-btn", "Cancel");
+        cancelBtn.type = "button";
+        cancelBtn.addEventListener("click", function () {
+          api("POST", "api/boxes/pair/cancel", { folder: b.folder }).then(function () {
+            flash("Pairing cancelled.");
+            refreshDynamic();
+          }).catch(function (e) { flash(e.message, "danger"); });
+        });
+        actions.appendChild(cancelBtn);
+      }
+
+      if (b.adbEnabled) {
+        var probeBtn = el("button", "ui-btn", "Check ADB");
+        probeBtn.type = "button";
+        probeBtn.addEventListener("click", function () {
+          api("POST", "api/boxes/adb/probe", { folder: b.folder }).then(function (r) {
+            flash(r.message, "ok");
+            refreshDynamic();
+          }).catch(function (e) { flash(e.message, "danger"); });
+        });
+        actions.appendChild(probeBtn);
+
+        var scanBtn = el("button", "ui-btn", "Scan apps");
+        scanBtn.type = "button";
+        scanBtn.addEventListener("click", function () {
+          api("POST", "api/boxes/adb/apps", { folder: b.folder }).then(function (r) {
+            flash(r.message, "ok");
+            setTimeout(refreshDynamic, 2500);
+          }).catch(function (e) { flash(e.message, "danger"); });
+        });
+        actions.appendChild(scanBtn);
+      }
+
+      card.appendChild(actions);
+
+      if (b.state === "waiting_for_code") {
+        var row = el("div", "atv-code-row");
+        var codeInp = el("input", "ui-input atv-code-input");
+        codeInp.maxLength = 6;
+        codeInp.placeholder = "6-HEX CODE";
+        codeInp.setAttribute("data-code-folder", b.folder);
+        codeInp.setAttribute("aria-label", "Pairing code for " + b.displayName);
+        if (savedCodes[b.folder]) codeInp.value = savedCodes[b.folder];
+        var submitBtn = el("button", "ui-btn primary", "Pair device");
+        submitBtn.type = "button";
+        submitBtn.addEventListener("click", function () {
+          api("POST", "api/boxes/pair/submit", { folder: b.folder, code: codeInp.value }).then(function (r) {
+            flash(r.message, "ok");
+            codeInp.value = "";
+            refreshDynamic();
+          }).catch(function (e) { flash(e.message, "danger"); });
+        });
+        row.appendChild(codeInp);
+        row.appendChild(submitBtn);
+        card.appendChild(row);
+        if (activeCodeFolder === b.folder) setTimeout(function () { codeInp.focus(); }, 0);
+      }
+
+      grid.appendChild(card);
+    });
+    wrap.appendChild(grid);
+  }
+
+  // ---- Activities ----
+  function renderActivitiesList() {
+    var wrap = $("activitiesList");
+    clear(wrap);
+    if (state.loadError && state.activities.length === 0) {
+      wrap.appendChild(el("div", "ui-notice danger", "Could not load activities: " + state.loadError));
+      return;
+    }
+
+    var acts = filterItems(state.activities, function (a) { return a.name + " " + a.boxIp + " " + a.uri + " " + a.adbTarget; });
+    if (acts.length === 0) {
+      wrap.appendChild(el("div", "ui-empty", "No activities yet. Pick an app from the catalog or enter a custom URI or ADB package."));
+      return;
+    }
+
+    var ul = el("ul", "ui-list");
+    acts.forEach(function (a) {
+      var li = el("li", "ui-list-row" + (a.id === state.editingId ? " is-selected" : ""));
+      var main = el("div", "ui-list-main");
+      main.appendChild(el("div", "ui-list-title", a.name));
+
+      var meta = el("div", "ui-list-meta ui-small ui-hint");
+      meta.appendChild(el("span", "ui-mono", a.boxIp || "First box"));
+      meta.appendChild(el("span", "", a.launchMode.toUpperCase()));
+      if (a.pinAsTile) meta.appendChild(el("span", "", "Pinned tile"));
+      if (a.switchSource && a.mediaRoomName) meta.appendChild(el("span", "", "Room: " + a.mediaRoomName));
+      main.appendChild(meta);
+      li.appendChild(main);
+
+      if (a.active) li.appendChild(el("span", "ui-pill ok", "Active"));
+
+      var launchBtn = el("button", "ui-btn", "Test");
+      launchBtn.type = "button";
+      launchBtn.setAttribute("aria-label", "Test " + a.name);
+      launchBtn.addEventListener("click", function () { launchActivity(a.id, a.name); });
+      li.appendChild(launchBtn);
+
+      var editBtn = el("button", "ui-btn", "Edit");
+      editBtn.type = "button";
+      editBtn.setAttribute("aria-label", "Edit " + a.name);
+      editBtn.addEventListener("click", function () { loadActivityIntoEditor(a); });
+      li.appendChild(editBtn);
+
+      ul.appendChild(li);
+    });
+    wrap.appendChild(ul);
+  }
+
+  function loadActivityIntoEditor(a) {
+    state.editingId = a ? a.id : "";
+    $("actEditorTitle").textContent = a ? ("Edit: " + a.name) : "New activity";
+    $("actId").value = a ? a.id : "";
+    $("actName").value = a ? a.name : "";
+    $("actBoxIp").value = a ? (a.boxIp || "") : "";
+    $("actIcon").value = a ? (a.icon || "icPlayingVideoRegular") : "icPlayingVideoRegular";
+    $("actLaunchMode").value = a ? (a.launchMode || "auto") : "auto";
+    $("actUri").value = a ? (a.uri || "") : "";
+    $("actAdbTarget").value = a ? (a.adbTarget || "") : "";
+    $("actDelay").value = a ? String(a.launchDelayMs != null ? a.launchDelayMs : 1500) : "1500";
+    $("actPowerOn").checked = a ? !!a.powerOnBox : true;
+    $("actShowInBox").checked = a ? !!a.showInBoxTile : true;
+    $("actPinAsTile").checked = a ? !!a.pinAsTile : false;
+    $("actSwitchSource").checked = a ? !!a.switchSource : false;
+    $("sourceSwitchFields").classList.toggle("ui-hidden", !($("actSwitchSource").checked));
+    populateRoomSelects(a ? a.mediaRoomId : "", a ? a.sourceId : "");
+    $("testActivityBtn").classList.toggle("ui-hidden", !a);
+    $("deleteActivityBtn").classList.toggle("ui-hidden", !a);
+    highlightPresetChip(a ? a.uri : "", a ? a.adbTarget : "");
+    renderActivitiesList();
+  }
+
+  function highlightPresetChip(uri, adb) {
+    document.querySelectorAll("#presetChips .atv-chip").forEach(function (btn) {
+      var u = btn.getAttribute("data-uri") || "";
+      var a = btn.getAttribute("data-adb") || "";
+      var match = (u && uri && u.toLowerCase() === uri.toLowerCase()) || (a && adb && adb.toLowerCase().indexOf(a.toLowerCase()) === 0);
+      btn.classList.toggle("is-active", !!match);
+    });
+  }
+
+  function launchActivity(id, name) {
+    api("POST", "api/activities/" + encodeURIComponent(id) + "/launch", {}).then(function (r) {
+      flash((name || id) + ": " + (r.message || "Launched."), "ok");
+      refreshDynamic();
+    }).catch(function (e) { flash(e.message, "danger"); });
+  }
+
+  // ---- Keymaps ----
+  function renderKeymaps() {
+    var tbody = $("keymapTableBody");
+    clear(tbody);
+    var scope = state.keymapScope || "default";
+    var map = state.keymaps[scope] || {};
+    var isCable = false;
+    state.boxes.forEach(function (b) { if (b.ip === scope && (b.kind === "cable" || b.kind === "telus")) isCable = true; });
+
+    var buttons = filterItems(state.catalog.buttons || [], function (b) { return b.label + " " + b.token + " " + b.defaultAndroid + " " + (b.defaultCable || ""); });
+    buttons.forEach(function (btn) {
+      var cur = map[btn.token] || { action: "default" };
+      var isCustom = (cur.action || "default") !== "default";
+      var tr = document.createElement("tr");
+      tr.setAttribute("data-token", btn.token);
+      tr.className = isCustom ? "is-custom" : "is-default";
+
+      tr.appendChild(el("td", "", btn.label));
+      tr.appendChild(el("td", "ui-small ui-hint", isCable ? (btn.defaultCable || btn.defaultAndroid) : btn.defaultAndroid));
+
+      var tdAct = document.createElement("td");
+      var sel = el("select", "ui-select km-action");
+      sel.setAttribute("aria-label", "Action for " + btn.label);
+      [
+        ["default", "Built-in default"],
+        ["key", "Android key tap"],
+        ["hold", "Android key long press"],
+        ["adb_key", "ADB keyevent"],
+        ["app", "Launch activity"],
+        ["none", "Disabled"]
+      ].forEach(function (opt) {
+        var o = document.createElement("option");
+        o.value = opt[0]; o.textContent = opt[1];
+        sel.appendChild(o);
+      });
+      sel.value = cur.action || "default";
+      tdAct.appendChild(sel);
+      tr.appendChild(tdAct);
+
+      var tdTarget = document.createElement("td");
+      renderKeymapTargetCell(tdTarget, cur, btn.label);
+      sel.addEventListener("change", function () {
+        tr.className = sel.value !== "default" ? "is-custom" : "is-default";
+        renderKeymapTargetCell(tdTarget, { action: sel.value, key: "Home", holdMs: 1500, adbKeyCode: 172 }, btn.label);
+      });
+      tr.appendChild(tdTarget);
+      tbody.appendChild(tr);
+    });
+  }
+
+  function renderKeymapTargetCell(td, cur, btnLabel) {
+    clear(td);
+    var act = cur.action || "default";
+    if (act === "default" || act === "none") {
+      td.appendChild(el("span", "ui-small ui-hint", act === "none" ? "Button ignored" : "Uses built-in mapping"));
+      return;
+    }
+    var wrap = el("div", "atv-km-cell");
+    if (act === "key" || act === "hold") {
+      var ksel = el("select", "ui-select atv-km-select km-key");
+      ksel.setAttribute("aria-label", "Android key for " + btnLabel);
+      (state.catalog.androidKeys || []).forEach(function (k) {
+        var o = document.createElement("option");
+        o.value = k.name; o.textContent = k.label;
+        ksel.appendChild(o);
+      });
+      if (cur.key) ksel.value = cur.key;
+      wrap.appendChild(ksel);
+      if (act === "hold") {
+        var ms = el("input", "ui-input ui-num km-hold");
+        ms.type = "number"; ms.min = "200"; ms.max = "5000"; ms.step = "100";
+        ms.style.width = "92px";
+        ms.setAttribute("aria-label", "Hold duration in ms for " + btnLabel);
+        ms.value = String(cur.holdMs || 1500);
+        wrap.appendChild(ms);
+        wrap.appendChild(el("span", "ui-small ui-hint", "ms"));
+      }
+    } else if (act === "adb_key") {
+      var code = el("input", "ui-input ui-num km-adb");
+      code.type = "number"; code.min = "1"; code.max = "999";
+      code.style.width = "100px";
+      code.placeholder = "Keycode";
+      code.setAttribute("aria-label", "ADB keycode for " + btnLabel);
+      code.value = String(cur.adbKeyCode || 172);
+      wrap.appendChild(code);
+      wrap.appendChild(el("span", "ui-small ui-hint", "Requires ADB enabled on box"));
+    } else if (act === "app") {
+      var asel = el("select", "ui-select atv-km-select km-act");
+      asel.setAttribute("aria-label", "Activity for " + btnLabel);
+      if (state.activities.length === 0) {
+        var o0 = document.createElement("option");
+        o0.value = ""; o0.textContent = "Create an activity first";
+        asel.appendChild(o0);
+      } else {
+        state.activities.forEach(function (a) {
+          var o = document.createElement("option");
+          o.value = a.id; o.textContent = a.name;
+          asel.appendChild(o);
+        });
+        if (cur.activityId) asel.value = cur.activityId;
+      }
+      wrap.appendChild(asel);
+    }
+    td.appendChild(wrap);
+  }
+
+  function collectKeymapsFromTable() {
+    var out = {};
+    document.querySelectorAll("#keymapTableBody tr").forEach(function (tr) {
+      var token = tr.getAttribute("data-token");
+      var action = tr.querySelector(".km-action").value;
+      if (action === "default") return;
+      var entry = { action: action };
+      if (action === "key" || action === "hold") {
+        entry.key = tr.querySelector(".km-key").value;
+        if (action === "hold") entry.holdMs = parseInt(tr.querySelector(".km-hold").value, 10) || 1500;
+      } else if (action === "adb_key") {
+        entry.adbKeyCode = parseInt(tr.querySelector(".km-adb").value, 10) || 0;
+      } else if (action === "app") {
+        entry.activityId = tr.querySelector(".km-act").value;
+      }
+      out[token] = entry;
+    });
+    return out;
+  }
+
+  // ---- Selects & helpers ----
+  function populateStaticSelects() {
+    var pc = $("presetChips");
+    clear(pc);
+    (state.catalog.presets || []).forEach(function (p) {
+      var b = el("button", "atv-chip", p.name);
+      b.type = "button";
+      b.setAttribute("data-uri", p.uri || "");
+      b.setAttribute("data-adb", p.adbPackage || "");
+      b.addEventListener("click", function () {
+        $("actName").value = p.name;
+        $("actUri").value = p.uri || "";
+        $("actAdbTarget").value = p.adbPackage || "";
+        $("actIcon").value = p.icon || "icPlayingVideoRegular";
+        $("actLaunchMode").value = p.uri ? "auto" : "adb";
+        highlightPresetChip(p.uri || "", p.adbPackage || "");
+      });
+      pc.appendChild(b);
+    });
+
+    var ic = $("actIcon");
+    var prevIcon = ic.value;
+    clear(ic);
+    (state.catalog.icons || []).forEach(function (i) {
+      var o = document.createElement("option");
+      o.value = i.id; o.textContent = i.label + " (" + i.id + ")";
+      ic.appendChild(o);
+    });
+    if (prevIcon) ic.value = prevIcon;
+
+    var tk = $("testKeySelect");
+    clear(tk);
+    (state.catalog.androidKeys || []).forEach(function (k) {
+      var o = document.createElement("option");
+      o.value = k.name; o.textContent = k.label;
+      tk.appendChild(o);
+    });
+  }
+
+  function refreshBoxSelects() {
+    var ab = $("actBoxIp");
+    var curAb = ab.value;
+    clear(ab);
+    var anyOpt = document.createElement("option");
+    anyOpt.value = ""; anyOpt.textContent = "All boxes / first available";
+    ab.appendChild(anyOpt);
+    state.boxes.forEach(function (b) {
+      var o = document.createElement("option");
+      o.value = b.ip; o.textContent = b.displayName + " (" + b.ip + ")";
+      ab.appendChild(o);
+    });
+    ab.value = curAb;
+
+    var tb = $("testKeyBox");
+    var curTb = tb.value;
+    clear(tb);
+    state.boxes.forEach(function (b) {
+      var o = document.createElement("option");
+      o.value = b.folder; o.textContent = b.displayName + " (" + b.ip + ")";
+      tb.appendChild(o);
+    });
+    if (curTb) tb.value = curTb;
+
+    var ks = $("keymapScope");
+    var curKs = state.keymapScope || "default";
+    clear(ks);
+    var defOpt = document.createElement("option");
+    defOpt.value = "default"; defOpt.textContent = "Default (all boxes)";
+    ks.appendChild(defOpt);
+    state.boxes.forEach(function (b) {
+      var o = document.createElement("option");
+      o.value = b.ip; o.textContent = b.displayName + " (" + b.ip + ")";
+      ks.appendChild(o);
+    });
+    ks.value = curKs;
+
+    var dl = $("installedAppsDatalist");
+    clear(dl);
+    var seen = {};
+    state.boxes.forEach(function (b) {
+      (b.installedApps || []).forEach(function (app) {
+        if (seen[app]) return;
+        seen[app] = true;
+        var o = document.createElement("option");
+        o.value = app;
+        dl.appendChild(o);
+      });
+    });
+  }
+
+  function populateRoomSelects(selectedRoomId, selectedSourceId) {
+    var rs = $("actRoomSelect");
+    clear(rs);
+    var r0 = document.createElement("option");
+    r0.value = ""; r0.textContent = state.mediaRooms.length ? "Choose media room..." : "Connect Crestron Home API in Connection tab";
+    rs.appendChild(r0);
+    state.mediaRooms.forEach(function (r) {
+      var o = document.createElement("option");
+      o.value = r.id; o.textContent = r.name;
+      rs.appendChild(o);
+    });
+    if (selectedRoomId) rs.value = selectedRoomId;
+    populateSourceSelect(rs.value, selectedSourceId);
+  }
+
+  function populateSourceSelect(roomId, selectedSourceId) {
+    var ss = $("actSourceSelect");
+    clear(ss);
+    var room = null;
+    state.mediaRooms.forEach(function (r) { if (r.id === roomId) room = r; });
+    if (!room || !room.sources || room.sources.length === 0) {
+      var o0 = document.createElement("option");
+      o0.value = ""; o0.textContent = "Choose a media room first";
+      ss.appendChild(o0);
+      return;
+    }
+    room.sources.forEach(function (s) {
+      var o = document.createElement("option");
+      o.value = s.id; o.textContent = s.name;
+      ss.appendChild(o);
+    });
+    if (selectedSourceId) ss.value = selectedSourceId;
+  }
+
+  function renderConnection(c) {
+    $("connHost").value = c.host || "";
+    var p = $("connStatusPill");
+    if (c.host && c.hasToken) { p.className = "ui-pill ok"; p.textContent = "Configured"; }
+    else { p.className = "ui-pill"; p.textContent = "Not configured"; }
+  }
+
+  function renderLog(lines) {
+    $("logPre").textContent = lines.length ? lines.join("\n") : "No log entries yet.";
+  }
+
+  function filterItems(list, textFn) {
+    var q = (state.search || "").trim().toLowerCase();
+    if (!q) return list;
+    return list.filter(function (x) { return textFn(x).toLowerCase().indexOf(q) >= 0; });
+  }
+
+  // ---- Events ----
+  document.addEventListener("DOMContentLoaded", function () {
+    applyTheme(getTheme());
+    $("themeSwitch").addEventListener("change", function () { setTheme(this.checked ? "dark" : "light"); });
+
+    window.addEventListener("hashchange", function () {
+      var next = tabFromHash();
+      if (next !== state.tab) setTab(next, true);
+    });
+
+    document.querySelectorAll(".ui-nav-item[data-tab]").forEach(function (b) {
+      b.addEventListener("click", function () { setTab(b.getAttribute("data-tab")); });
+    });
+
+    $("globalSearch").addEventListener("input", function () {
+      state.search = this.value;
+      renderOverview();
+      renderBoxes();
+      renderActivitiesList();
+      if (state.tab === "keymaps") renderKeymaps();
+    });
+
+    $("refreshBtn").addEventListener("click", function () {
+      flash("");
+      loadAll();
+    });
+
+    $("topPrimaryBtn").addEventListener("click", function () {
+      setTab("activities");
+      loadActivityIntoEditor(null);
+      $("actName").focus();
+    });
+
+    $("goActivitiesBtn").addEventListener("click", function () { setTab("activities"); });
+    $("newActivityBtn").addEventListener("click", function () { loadActivityIntoEditor(null); $("actName").focus(); });
+    $("resetActivityFormBtn").addEventListener("click", function () { loadActivityIntoEditor(null); });
+
+    $("actSwitchSource").addEventListener("change", function () {
+      $("sourceSwitchFields").classList.toggle("ui-hidden", !this.checked);
+      if (this.checked && state.mediaRooms.length === 0) loadMediaRooms(false);
+    });
+
+    $("actRoomSelect").addEventListener("change", function () {
+      populateSourceSelect(this.value, "");
+    });
+
+    $("activityForm").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var rSel = $("actRoomSelect"), sSel = $("actSourceSelect");
+      var roomName = rSel.selectedIndex > 0 ? rSel.options[rSel.selectedIndex].textContent : "";
+      var sourceName = sSel.selectedIndex >= 0 && sSel.value ? sSel.options[sSel.selectedIndex].textContent : "";
+      var payload = {
+        id: $("actId").value,
+        name: $("actName").value,
+        boxIp: $("actBoxIp").value,
+        icon: $("actIcon").value,
+        launchMode: $("actLaunchMode").value,
+        uri: $("actUri").value,
+        adbTarget: $("actAdbTarget").value,
+        powerOnBox: $("actPowerOn").checked,
+        launchDelayMs: parseInt($("actDelay").value, 10) || 0,
+        showInBoxTile: $("actShowInBox").checked,
+        pinAsTile: $("actPinAsTile").checked,
+        switchSource: $("actSwitchSource").checked,
+        mediaRoomId: rSel.value || "",
+        mediaRoomName: roomName,
+        sourceId: sSel.value || "",
+        sourceName: sourceName
+      };
+      api("POST", "api/activities", payload).then(function (r) {
+        flash("Saved activity '" + r.activity.name + "'. Tiles updated in Crestron Home.", "ok");
+        return api("GET", "api/activities").then(function (d) {
+          state.activities = d.activities || [];
+          loadActivityIntoEditor(r.activity);
+          refreshDynamic();
+        });
+      }).catch(function (e) { flash(e.message, "danger"); });
+    });
+
+    $("testActivityBtn").addEventListener("click", function () {
+      if (state.editingId) launchActivity(state.editingId, $("actName").value);
+    });
+
+    $("deleteActivityBtn").addEventListener("click", function () {
+      if (!state.editingId) return;
+      var deleted = null;
+      state.activities.forEach(function (a) { if (a.id === state.editingId) deleted = JSON.parse(JSON.stringify(a)); });
+      api("DELETE", "api/activities/" + encodeURIComponent(state.editingId)).then(function () {
+        loadActivityIntoEditor(null);
+        refreshDynamic();
+        if (deleted) {
+          flash("Deleted activity '" + deleted.name + "'.", "warn", "Undo", function () {
+            api("POST", "api/activities", deleted).then(function (r) {
+              flash("Restored '" + r.activity.name + "'.", "ok");
+              loadAll().then(function () { loadActivityIntoEditor(r.activity); });
+            }).catch(function (e) { flash(e.message, "danger"); });
+          });
+        } else {
+          flash("Activity deleted.", "ok");
+        }
+      }).catch(function (e) { flash(e.message, "danger"); });
+    });
+
+    $("sendTestKeyBtn").addEventListener("click", function () {
+      var folder = $("testKeyBox").value;
+      if (!folder) { flash("Choose a box first.", "warn"); return; }
+      api("POST", "api/boxes/key", {
+        folder: folder,
+        key: $("testKeySelect").value,
+        holdMs: parseInt($("testKeyHold").value, 10) || 0,
+        useAdb: $("testKeyAdb").checked
+      }).then(function (r) { flash(r.message, "ok"); })
+        .catch(function (e) { flash(e.message, "danger"); });
+    });
+
+    $("keymapScope").addEventListener("change", function () {
+      state.keymapScope = this.value;
+      renderKeymaps();
+    });
+
+    $("saveKeymapsBtn").addEventListener("click", function () {
+      var scope = state.keymapScope || "default";
+      var overrides = collectKeymapsFromTable();
+      api("POST", "api/keymaps", { scope: scope, overrides: overrides }).then(function (r) {
+        state.keymaps[scope] = overrides;
+        flash(r.message, "ok");
+        refreshDynamic();
+      }).catch(function (e) { flash(e.message, "danger"); });
+    });
+
+    $("resetKeymapsBtn").addEventListener("click", function () {
+      var scope = state.keymapScope || "default";
+      var prev = state.keymaps[scope] ? JSON.parse(JSON.stringify(state.keymaps[scope])) : {};
+      var hadAny = Object.keys(prev).length > 0;
+      api("POST", "api/keymaps", { scope: scope, overrides: {} }).then(function () {
+        delete state.keymaps[scope];
+        renderKeymaps();
+        refreshDynamic();
+        if (hadAny) {
+          flash("Reset button remaps to built-in defaults.", "warn", "Undo", function () {
+            api("POST", "api/keymaps", { scope: scope, overrides: prev }).then(function () {
+              state.keymaps[scope] = prev;
+              renderKeymaps();
+              refreshDynamic();
+              flash("Restored previous button remaps.", "ok");
+            }).catch(function (e) { flash(e.message, "danger"); });
+          });
+        } else {
+          flash("Button remaps are already at built-in defaults.");
+        }
+      }).catch(function (e) { flash(e.message, "danger"); });
+    });
+
+    $("connForm").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var payload = { host: $("connHost").value };
+      if ($("connToken").value) payload.token = $("connToken").value;
+      api("POST", "api/connection", payload).then(function (r) {
+        $("connToken").value = "";
+        flash(r.message, "ok");
+        return api("GET", "api/connection").then(renderConnection);
+      }).catch(function (e) { flash(e.message, "danger"); });
+    });
+
+    $("testConnBtn").addEventListener("click", function () {
+      api("POST", "api/connection/test", {}).then(function (r) {
+        flash(r.message, "ok");
+        return loadMediaRooms(false);
+      }).catch(function (e) { flash(e.message, "danger"); });
+    });
+
+    $("pwdForm").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      api("POST", "api/auth/password", { current: $("curPwd").value, next: $("newPwd").value }).then(function (r) {
+        if (r.token) saveToken(r.token);
+        $("curPwd").value = ""; $("newPwd").value = "";
+        flash("Password changed.", "ok");
+      }).catch(function (e) { flash(e.message, "danger"); });
+    });
+
+    $("signOutBtn").addEventListener("click", function () {
+      api("POST", "api/auth/logout", {}).catch(function () {}).then(function () {
+        saveToken("");
+        showAuth(false, "");
+      });
+    });
+
+    $("authForm").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var pwd = $("passwordInput").value;
+      if (state.setupNeeded) {
+        if (pwd !== $("confirmInput").value) { showAuth(true, "Passwords do not match."); return; }
+        api("POST", "api/auth/setup", { code: $("setupCodeInput").value, password: pwd }).then(function (r) {
+          saveToken(r.token);
+          $("passwordInput").value = ""; $("confirmInput").value = "";
+          enterApp();
+        }).catch(function (e) { showAuth(true, e.message); });
+      } else {
+        api("POST", "api/auth/login", { password: pwd }).then(function (r) {
+          saveToken(r.token);
+          $("passwordInput").value = "";
+          enterApp();
+        }).catch(function (e) { showAuth(false, e.message); });
+      }
+    });
+
+    // Startup auth check
+    state.token = loadToken();
+    api("GET", "api/auth/status").then(function (st) {
+      if (st.authenticated) enterApp();
+      else showAuth(st.setupNeeded, "");
+    }).catch(function (e) {
+      showAuth(false, e.message);
+    });
+  });
+})();
+</script>
+</body>
+</html>

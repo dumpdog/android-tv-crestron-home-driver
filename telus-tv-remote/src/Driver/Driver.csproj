@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- net472 + LangVersion 8.0: the processor's sandbox rejects assemblies
+         stamped by newer language versions. -->
+    <TargetFramework>net472</TargetFramework>
+    <OutputType>Library</OutputType>
+    <AssemblyName>CableBox_TELUSTVAndroid</AssemblyName>
+    <RootNamespace>AndroidTvRadDriver</RootNamespace>
+    <Nullable>disable</Nullable>
+    <LangVersion>8.0</LangVersion>
+
+    <!-- Default ON; pass -p:RoutineLogging=false for a quiet build (see RoutineLog.cs). -->
+    <RoutineLogging Condition="'$(RoutineLogging)' == ''">true</RoutineLogging>
+    <DefineConstants Condition="'$(RoutineLogging)' == 'true'">$(DefineConstants);ROUTINE_LOGGING</DefineConstants>
+  </PropertyGroup>
+
+  <!-- Release builds carry no debug symbols, so no local build path ends up in the DLL. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <Deterministic>true</Deterministic>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Crestron-free protocol, transport and client code shared by the drivers. -->
+    <Compile Include="../Protocol/*.cs" />
+    <Compile Include="../Transport/*.cs" />
+    <Compile Include="../AndroidTvRemoteClient.cs" />
+    <Compile Include="../Pairing/*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The classic RAD assemblies (RADCommon, RADVideoServer, ...) ship
+         inside these same NuGet packages. -->
+    <PackageReference Include="Crestron.DeviceDrivers.DevKit" Version="29.0.10" />
+    <PackageReference Include="Crestron.DeviceDrivers.ProgramInterface" Version="29.0.10" />
+    <PackageReference Include="Crestron.SimplSharp.SDK.Library" Version="2.21.90" />
+    <!-- Portable.BouncyCastle + Costura.Fody (not ILRepack): confirmed on the
+         MC4-R's Mono-based sandbox. -->
+    <PackageReference Include="Portable.BouncyCastle" Version="1.9.0" />
+    <PackageReference Include="Costura.Fody" Version="6.2.0" PrivateAssets="All" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="AndroidTvCableBox.json" />
+    <!-- ManifestUtil only bundles files found under IncludeInPkg next to the dll. -->
+    <Content Include="programming\AndroidTvCableBox.json" Link="IncludeInPkg\programming\AndroidTvCableBox.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <OutputType>Library</OutputType>
+    <AssemblyName>AndroidTvHub</AssemblyName>
+    <RootNamespace>AndroidTvHubDriver</RootNamespace>
+    <Nullable>disable</Nullable>
+    <!-- Pinned: a newer LangVersion is rejected by the Crestron Home driver sandbox. -->
+    <LangVersion>8.0</LangVersion>
+    <DefineConstants>$(DefineConstants);SIMPL_JSON</DefineConstants>
+    <Version>0.1.4</Version>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <DebugSymbols Condition="'$(Configuration)' == 'Release'">false</DebugSymbols>
+    <Deterministic>true</Deterministic>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Core and shared Pairing IPC compiled straight into the driver DLL (no separate Newtonsoft.Json ref). -->
+    <Compile Include="../Core/**/*.cs" Exclude="../Core/obj/**;../Core/bin/**" LinkBase="Core" />
+    <Compile Include="../../../android-tv-remote/src/Pairing/*.cs" LinkBase="Pairing" />
+    <PackageReference Include="Crestron.DeviceDrivers.DevKit" Version="29.0.10" />
+    <PackageReference Include="Crestron.DeviceDrivers.ProgramInterface" Version="29.0.10" />
+    <PackageReference Include="Crestron.SimplSharp.SDK.Library" Version="2.21.90" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="AndroidTvHubDriver.json" LogicalName="AndroidTvHub.AndroidTvHubDriver.json" />
+    <EmbeddedResource Include="../Web/index.html" LogicalName="AndroidTvHub.index.html" Condition="Exists('../Web/index.html')" />
+    <None Include="IncludeInPkg/Translations/en-US.json" Link="IncludeInPkg/Translations/en-US.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

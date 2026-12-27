@@ -1,0 +1,12 @@
+bin/
+obj/
+pkg-out/
+*.pkg
+*.pdb
+*.user
+*.suo
+.vs/
+.claude/
+*.log
+*.pfx
+*.der

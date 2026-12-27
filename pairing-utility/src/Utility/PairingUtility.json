@@ -1,0 +1,35 @@
+{
+  "CrestronSerialDeviceApi": {
+    "DeviceSupport": {},
+    "DeviceSupport2": [],
+    "GeneralInformation": {
+      "DeviceType": "Utility",
+      "Manufacturer": "Google",
+      "BaseModel": "Android TV Pairing Utility",
+      "VersionDate": "2026-12-17 00:00:00.000",
+      "DriverVersion": "0.0.7.0",
+      "SdkVersion": "3.0.0",
+      "DependencyGroup": "",
+      "Description": "Required for Android TV and TELUS TV remotes.",
+      "Guid": "87292b5f-2709-40f8-8f25-057b31580024",
+      "Developer": { "Company": "Stray Dev", "Contact": "", "Email": "", "Website": "", "PhoneNumber": "" },
+      "ExtensionDeviceData": { "IsExtensionDevice": true, "IsMediaDevice": false, "IsMediaSource": false },
+      "SupportedSeries": ["Android TV"],
+      "SupportedModels": ["Android TV Pairing Utility"]
+    },
+    "Api": {
+      "Communication": {
+        "CommunicationType": 5,
+        "Protocol": -1, "Baud": -1, "Parity": -1, "HwHandshake": -1, "SwHandshake": -1,
+        "DataBits": 0, "StopBits": -1, "Port": 0,
+        "EnableAutoPolling": false, "EnableAutoReconnect": false,
+        "TimeBetweenCommands": 250, "ResponseTimeout": 3000, "WaitForResponse": false,
+        "IpProtocol": 0, "IsUserAdjustable": false,
+        "Authentication": { "Type": "None", "Required": false },
+        "IsSecure": false, "UserAdjustableProperties": [], "DeviceId": 0
+      }
+    },
+    "UserAttributes": [],
+    "Dependencies": []
+  }
+}

@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <OutputType>Library</OutputType>
+    <AssemblyName>CompanionExtension_AndroidTV</AssemblyName>
+    <RootNamespace>AndroidTvPairingUtility</RootNamespace>
+    <Nullable>disable</Nullable>
+    <LangVersion>8.0</LangVersion>
+    <RoutineLogging Condition="'$(RoutineLogging)' == ''">true</RoutineLogging>
+    <DefineConstants Condition="'$(RoutineLogging)' == 'true'">$(DefineConstants);ROUTINE_LOGGING</DefineConstants>
+  </PropertyGroup>
+
+  <!-- Release builds carry no debug symbols, so no local build path ends up in the DLL. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <Deterministic>true</Deterministic>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Shared file-IPC runtime: single source of truth lives in android-tv-remote. -->
+    <Compile Include="..\..\..\android-tv-remote\src\Pairing\*.cs" LinkBase="Pairing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Crestron.DeviceDrivers.DevKit" Version="29.0.10" />
+    <PackageReference Include="Crestron.DeviceDrivers.ProgramInterface" Version="29.0.10" />
+    <PackageReference Include="Crestron.SimplSharp.SDK.Library" Version="2.21.90" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="PairingUtility.json" />
+    <Content Include="IncludeInPkg\UiDefinitions\UiDefinition.xml" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="IncludeInPkg\Translations\en-US.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

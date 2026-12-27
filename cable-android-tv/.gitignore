@@ -1,0 +1,8 @@
+bin/
+obj/
+*.user
+pkg-out/
+FodyWeavers.xsd
+*.pfx
+paired_*.flag
+.DS_Store

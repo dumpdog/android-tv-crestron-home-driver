@@ -1,0 +1,46 @@
+{
+  "SchemaVersion": "2.0",
+  "GeneralInformation": {
+    "Manufacturer": "Android TV",
+    "BaseModel": "Android TV Hub",
+    "Description": "Manages pairing, app/activity launcher tiles, optional Crestron Home source switching, and custom remote button remaps for Android TV and Cable Android TV remote drivers. Configure on the web page at /cws/androidtv/ on this processor.",
+    "DeviceType": "Platform",
+    "AdditionalDeviceCategories": [ "VideoServer" ],
+    "Guid": "c7b2e641-9f3a-4b18-8c52-6d1e9a4f30b2",
+    "DriverVersion": "0.1.4",
+    "VersionDate": "2026-12-26T12:00:00",
+    "DependencyGroup": "",
+    "MinSdkVersion": "24.0000.0000",
+    "SupportedPlatforms": [ "4-Series" ],
+    "Developer": {
+      "Company": "Stray Dev",
+      "Contact": "Stray Dev",
+      "Email": "support@example.invalid",
+      "Website": "example.invalid",
+      "PhoneNumber": "000-000-0000"
+    }
+  },
+  "ConfigurationSteps": {
+    "IsNotOfflineConfigurable": false,
+    "FirstStep": "Hub",
+    "Items": [
+      {
+        "Id": "EnableWebSetup",
+        "Title": "Enable Setup Web Page",
+        "Description": "Serves the Android TV Hub setup page at https://<processor>/cws/androidtv/ for pairing boxes, creating activity launcher tiles, and customizing remote buttons.",
+        "Required": false,
+        "Persistent": true,
+        "ValueType": "Boolean",
+        "UsageContext": "Generic.Prompt",
+        "DefaultValue": "true"
+      }
+    ],
+    "Steps": [
+      {
+        "StepId": "Hub",
+        "Items": [ "EnableWebSetup" ],
+        "NextStep": null
+      }
+    ]
+  }
+}

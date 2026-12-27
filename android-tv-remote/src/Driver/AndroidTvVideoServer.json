@@ -1,0 +1,396 @@
+{
+  "CrestronSerialDeviceApi": {
+    "DeviceSupport": {
+      "SupportsArrowKeys": true,
+      "SupportsBack": true,
+      "SupportsDisconnect": true,
+      "SupportsEnter": true,
+      "SupportsExit": true,
+      "SupportsForwardScan": true,
+      "SupportsForwardSkip": true,
+      "SupportsPause": true,
+      "SupportsPlay": true,
+      "SupportsReconnect": true,
+      "SupportsReverseScan": true,
+      "SupportsFeedback": true,
+      "SupportsSelect": true,
+      "SupportsDiscretePower": true,
+      "SupportsHome": true,
+      "SupportsAsterisk": true,
+      "SupportsPowerFeedback": true,
+      "SupportsStop": true,
+      "SupportsKeypadNumber": true
+    },
+    "DeviceSupport2": [
+      "SupportsMenu",
+      "SupportsPlayPause"
+    ],
+    "GeneralInformation": {
+      "DeviceType": "Video Server",
+      "Manufacturer": "Google",
+      "BaseModel": "Android TV Remote",
+      "VersionDate": "2026-12-25 00:00:00.000",
+      "DriverVersion": "0.1.3",
+      "SdkVersion": "2.9.1",
+      "Developer": {
+        "Company": "Stray Dev",
+        "Contact": "Stray Dev",
+        "Email": "",
+        "Website": "",
+        "PhoneNumber": ""
+      },
+      "DependencyGroup": "",
+      "Description": "Remote control for Android TV / Google TV streaming players (Android TV Remote Protocol v2, optional ADB). Pairs and configures app/activity launchers and button remaps through the Android TV Hub driver.",
+      "Guid": "97cb7c7c-ec43-41f8-b6e3-1d436f1c1112",
+      "SupportedSeries": [
+        "Android TV / Google TV"
+      ],
+      "SupportedModels": [
+        "Android TV Remote"
+      ]
+    },
+    "Api": {
+      "Communication": {
+        "CommunicationType": 1,
+        "Protocol": -1,
+        "Baud": -1,
+        "Parity": -1,
+        "HwHandshake": -1,
+        "SwHandshake": -1,
+        "DataBits": 0,
+        "StopBits": -1,
+        "Port": 6466,
+        "EnableAutoPolling": false,
+        "EnableAutoReconnect": true,
+        "TimeBetweenCommands": 0,
+        "TimeBetweenCommandsOverride": 0,
+        "ResponseTimeout": 5000,
+        "WaitForResponse": false,
+        "IpProtocol": 0,
+        "IsUserAdjustable": false,
+        "Authentication": {
+          "Type": "None",
+          "Required": false
+        },
+        "IsSecure": false,
+        "UserAdjustableProperties": [],
+        "DeviceId": 0
+      },
+      "PowerWaitPeriod": {
+        "UseLocalWarmupTimer": false,
+        "WarmUpTime": 0,
+        "UseLocalCooldownTimer": false,
+        "CoolDownTime": 0
+      },
+      "StandardCommands": {
+        "PowerOn": {
+          "StandardCommand": 6602,
+          "Command": "POWER_ON",
+          "Parameters": []
+        },
+        "PowerOff": {
+          "StandardCommand": 6601,
+          "Command": "POWER_OFF",
+          "Parameters": []
+        },
+        "UpArrow": {
+          "StandardCommand": 10600,
+          "Command": "KEY:UP",
+          "Parameters": []
+        },
+        "DownArrow": {
+          "StandardCommand": 10000,
+          "Command": "KEY:DOWN",
+          "Parameters": []
+        },
+        "LeftArrow": {
+          "StandardCommand": 10200,
+          "Command": "KEY:LEFT",
+          "Parameters": []
+        },
+        "RightArrow": {
+          "StandardCommand": 10400,
+          "Command": "KEY:RIGHT",
+          "Parameters": []
+        },
+        "Select": {
+          "StandardCommand": 10700,
+          "Command": "KEY:OK",
+          "Parameters": []
+        },
+        "Enter": {
+          "StandardCommand": 10800,
+          "Command": "KEY:ENTER",
+          "Parameters": []
+        },
+        "Home": {
+          "StandardCommand": 11000,
+          "Command": "KEY:HOME",
+          "Parameters": []
+        },
+        "Back": {
+          "StandardCommand": 16400,
+          "Command": "KEY:BACK",
+          "Parameters": []
+        },
+        "Exit": {
+          "StandardCommand": 11600,
+          "Command": "KEY:EXIT",
+          "Parameters": []
+        },
+        "Menu": {
+          "StandardCommand": 15200,
+          "Command": "KEY:MENU",
+          "Parameters": []
+        },
+        "Play": {
+          "StandardCommand": 12901,
+          "Command": "KEY:PLAY",
+          "Parameters": []
+        },
+        "Pause": {
+          "StandardCommand": 12900,
+          "Command": "KEY:PAUSE",
+          "Parameters": []
+        },
+        "PlayPause": {
+          "StandardCommand": 12902,
+          "Command": "KEY:PLAY_PAUSE",
+          "Parameters": []
+        },
+        "Stop": {
+          "StandardCommand": 14000,
+          "Command": "KEY:STOP",
+          "Parameters": []
+        },
+        "ForwardScan": {
+          "StandardCommand": 12800,
+          "Command": "KEY:FFWD",
+          "Parameters": []
+        },
+        "ReverseScan": {
+          "StandardCommand": 12801,
+          "Command": "KEY:REW",
+          "Parameters": []
+        },
+        "ForwardSkip": {
+          "StandardCommand": 14600,
+          "Command": "KEY:NEXT",
+          "Parameters": []
+        },
+        "ReverseSkip": {
+          "StandardCommand": 14800,
+          "Command": "KEY:PREV",
+          "Parameters": []
+        },
+        "Info": {
+          "StandardCommand": 15400,
+          "Command": "KEY:INFO",
+          "Parameters": []
+        },
+        "Asterisk": {
+          "StandardCommand": 4400,
+          "Command": "KEY:ASTERISK",
+          "Parameters": []
+        },
+        "Guide": {
+          "StandardCommand": 17000,
+          "Command": "KEY:GUIDE",
+          "Parameters": []
+        },
+        "ChannelUp": {
+          "StandardCommand": 5601,
+          "Command": "KEY:CH_UP",
+          "Parameters": []
+        },
+        "ChannelDown": {
+          "StandardCommand": 5602,
+          "Command": "KEY:CH_DOWN",
+          "Parameters": []
+        },
+        "Last": {
+          "StandardCommand": 17200,
+          "Command": "KEY:LAST",
+          "Parameters": []
+        },
+        "Dvr": {
+          "StandardCommand": 16600,
+          "Command": "KEY:DVR",
+          "Parameters": []
+        },
+        "Replay": {
+          "StandardCommand": 18000,
+          "Command": "KEY:REPLAY",
+          "Parameters": []
+        },
+        "Favorite": {
+          "StandardCommand": 16800,
+          "Command": "KEY:FAVORITE",
+          "Parameters": []
+        },
+        "OnDemand": {
+          "StandardCommand": 30165,
+          "Command": "KEY:ON_DEMAND",
+          "Parameters": []
+        },
+        "_0": {
+          "StandardCommand": 7400,
+          "Command": "KEY:0",
+          "Parameters": []
+        },
+        "_1": {
+          "StandardCommand": 7401,
+          "Command": "KEY:1",
+          "Parameters": []
+        },
+        "_2": {
+          "StandardCommand": 7402,
+          "Command": "KEY:2",
+          "Parameters": []
+        },
+        "_3": {
+          "StandardCommand": 7403,
+          "Command": "KEY:3",
+          "Parameters": []
+        },
+        "_4": {
+          "StandardCommand": 7404,
+          "Command": "KEY:4",
+          "Parameters": []
+        },
+        "_5": {
+          "StandardCommand": 7405,
+          "Command": "KEY:5",
+          "Parameters": []
+        },
+        "_6": {
+          "StandardCommand": 7406,
+          "Command": "KEY:6",
+          "Parameters": []
+        },
+        "_7": {
+          "StandardCommand": 7407,
+          "Command": "KEY:7",
+          "Parameters": []
+        },
+        "_8": {
+          "StandardCommand": 7408,
+          "Command": "KEY:8",
+          "Parameters": []
+        },
+        "_9": {
+          "StandardCommand": 7409,
+          "Command": "KEY:9",
+          "Parameters": []
+        }
+      },
+      "CustomCommands": [],
+      "ArrowKeys": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "ColorButtons": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "LetterButtons": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "Feedback": {
+        "Header": "",
+        "PowerFeedback": {
+          "Feedback": {},
+          "GroupHeader": ""
+        },
+        "MuteFeedback": {
+          "Feedback": {},
+          "GroupHeader": ""
+        },
+        "VolumeFeedback": {
+          "GroupHeader": ""
+        },
+        "ChannelFeedback": {
+          "GroupHeader": "CH_STATUS"
+        },
+        "CommandAckNak": {
+          "Ack": "",
+          "Nak": ""
+        },
+        "EnergyStarFeedback": {
+          "Feedback": {},
+          "GroupHeader": ""
+        }
+      },
+      "AudioInOut": {
+        "Inputs": [],
+        "Outputs": [
+          {
+            "type": 400,
+            "description": "HDMI output",
+            "connector": 10,
+            "friendlyName": "HDMI"
+          }
+        ]
+      },
+      "VideoInOut": {
+        "Inputs": [],
+        "Outputs": [
+          {
+            "type": 400,
+            "description": "HDMI output",
+            "connector": 20,
+            "friendlyName": "HDMI"
+          }
+        ]
+      }
+    },
+    "UserAttributes": [
+      {
+        "TypeName": "Custom",
+        "ParameterId": "TrackCurrentApp",
+        "Label": "Track Current App (IME)",
+        "Description": "Reports the currently running Android TV app to Android TV Hub tiles and web UI. Turn off if your TV hides its on-screen keyboard and asks you to type on a phone.",
+        "Persistent": true,
+        "RequiredForConnection": "None",
+        "Data": {
+          "DataType": "Boolean",
+          "Mask": "",
+          "DefaultValue": "true"
+        }
+      },
+      {
+        "TypeName": "Custom",
+        "ParameterId": "UseAdb",
+        "Label": "Enable ADB (Optional)",
+        "Description": "Allows launching installed apps/activities by package name, discovering installed apps, and sending ADB key events when configured in Android TV Hub. Network debugging must be enabled on the box; accept the 'Allow USB debugging?' prompt on the TV (tick Always allow).",
+        "Persistent": true,
+        "RequiredForConnection": "None",
+        "Data": {
+          "DataType": "Boolean",
+          "Mask": "",
+          "DefaultValue": "false"
+        }
+      },
+      {
+        "TypeName": "Custom",
+        "ParameterId": "CompanionId",
+        "Label": "Device Name",
+        "Description": "Optional friendly name for this device, such as Living Room Shield or Kitchen TV. Shown in Android TV Hub and on its Apps launcher tile. Pairing is tied to the device's IP address, so give each device a reserved IP.",
+        "Persistent": true,
+        "RequiredForConnection": "None",
+        "Data": {
+          "DataType": "String",
+          "Mask": "",
+          "DefaultValue": ""
+        }
+      }
+    ]
+  }
+}
